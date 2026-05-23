@@ -1,0 +1,1504 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>UMBRAL 2.7</title>
+<style>
+:root{--bg:#f5f2ec;--card:#fffdfa;--soft:#faf7f1;--line:#e8e1d7;--text:#202020;--muted:#77716a;--faint:#aaa199;--blue:#6688ff;--blue2:#edf2ff;--green:#5ca872;--green2:#eaf6ee;--red:#cf5f5f;--red2:#fff0f0;--gold:#c6a048;--gold2:#fff7df;--sh:0 10px 26px rgba(60,45,25,.07);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}body{margin:0;background:#ddd7ce;color:var(--text);font-size:16px}button,input,textarea{font-family:inherit}button{border:0;background:none;color:inherit}#app{max-width:430px;margin:auto;min-height:100dvh;background:var(--bg);overflow:hidden;position:relative}.screen{display:none;min-height:100dvh;padding:14px 16px 90px;overflow:auto}.screen.on{display:block}.header{display:grid;grid-template-columns:92px 1fr 92px;align-items:center;gap:8px;margin-bottom:14px}.logo{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:950;color:var(--muted)}.logo span{font-size:22px}.id{text-align:center}.id h1{margin:0;font-size:23px;letter-spacing:-1px}.id p{margin:4px 0 0;font-size:10px;color:var(--faint);font-weight:800}.days{display:flex;gap:6px;justify-content:flex-end}.day{width:38px;height:38px;border-radius:15px;background:var(--card);box-shadow:var(--sh);font-size:17px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.hero button{min-height:116px;border-radius:28px;padding:17px 15px;box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:space-between;text-align:left}.reg{background:linear-gradient(145deg,#7ea0ff,#5b7fff);color:white}.zen{background:linear-gradient(145deg,#fff,#f2f7ff)}.hi{font-size:30px}.ht{font-size:22px;font-weight:950}.hs{font-size:12px;opacity:.82}.emos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.emo{background:var(--card);border-radius:21px;box-shadow:var(--sh);padding:10px 4px;text-align:center}.emo .e{font-size:24px}.emo .t{font-size:12px;font-weight:900;color:var(--muted);margin-top:5px}.sec{background:var(--card);border-radius:26px;box-shadow:var(--sh);padding:13px;margin-bottom:12px}.st{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.st strong{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.st small{font-size:10px;color:var(--faint);font-weight:800}.row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.row::-webkit-scrollbar{display:none}.q{min-width:82px;height:90px;background:var(--soft);border-radius:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:inset 0 0 0 1px var(--line)}.q.active{background:var(--blue2)}.q.green{background:var(--green2)}.q.gold{background:var(--gold2)}.q .i{font-size:21px}.q .n{font-size:11px;font-weight:950;text-align:center}.q .s{font-size:10px;color:var(--faint);font-weight:800}.work{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.work button{border-radius:22px;padding:15px 12px;font-weight:950;box-shadow:var(--sh)}.start{background:var(--green2);color:#2d7647}.stop{background:var(--red2);color:#ad4b4b}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.act{background:var(--card);border-radius:24px;padding:14px;box-shadow:var(--sh);text-align:left}.act h4{margin:0 0 4px;font-size:13px}.act p{margin:0;font-size:11px;color:var(--muted)}.live{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.lc{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:12px 8px;text-align:center}.lc .top{font-size:21px}.lc .num{font-size:20px;font-weight:950;margin-top:3px}.lc .txt{font-size:9px;color:var(--faint);font-weight:900}.pulse{background:linear-gradient(145deg,#fff,#fbf7ed);border-radius:25px;box-shadow:var(--sh);padding:15px;margin-bottom:12px}.pulse strong{font-size:13px}.pulse p{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.45}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:430px;width:100%;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,253,250,.96);border-top:1px solid var(--line);padding:8px 0 12px}.nav button{font-size:10px;font-weight:900;color:var(--faint)}.nav span{display:block;font-size:22px;margin-bottom:3px}.nav .on{color:var(--blue)}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.back,.x{width:38px;height:38px;border-radius:50%;background:var(--card);box-shadow:var(--sh);font-size:17px}.title{font-size:18px;font-weight:950}.card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:15px;margin-bottom:12px}.card h3{margin:0 0 10px}.muted{color:var(--muted);font-size:13px;line-height:1.45}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.opt{background:var(--soft);border-radius:18px;padding:13px 10px;text-align:center;font-size:13px;font-weight:900}.opt.sel{background:var(--blue2);color:var(--blue)}.wide{grid-column:1/-1}.input,.ta{width:100%;border:1px solid #d7cbbc;background:#fff;border-radius:16px;padding:12px;font-size:15px;margin-bottom:8px}.ta{min-height:150px;font-size:12px}.btn{width:100%;border-radius:18px;padding:13px;margin-top:8px;background:var(--blue);color:white;font-weight:950}.btn.sec{background:var(--soft);color:var(--text)}.btn.red{background:var(--red)}.ev{background:var(--card);border-radius:18px;padding:11px;margin-bottom:8px;box-shadow:var(--sh);display:flex;gap:9px}.ev .ico{font-size:20px}.ev .body{flex:1}.ev .main{font-size:13px;font-weight:900}.ev .sub{font-size:11px;color:var(--faint);margin-top:2px}.del{font-size:16px;color:var(--faint)}.sheetWrap{position:fixed;inset:0;background:rgba(30,25,18,.55);display:none;align-items:flex-start;z-index:99}.sheetWrap.on{display:flex}.sheet{width:100%;max-width:430px;margin:auto;background:var(--bg);border-radius:0;min-height:100dvh;height:100dvh;overflow:auto;padding:18px 16px 26px}.handle{width:38px;height:4px;background:#d4cabd;border-radius:2px;margin:0 auto 12px}.sh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}.sh h2{margin:0;font-size:22px}.sh p{font-size:13px;color:var(--muted)}.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%) translateY(12px);background:#222;color:white;border-radius:999px;padding:10px 16px;font-size:12px;font-weight:900;opacity:0;transition:.2s;z-index:200}.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:12px;font-weight:900;color:var(--muted);background:var(--soft);padding:5px 9px;border-radius:999px}.emojiBar{font-size:18px;letter-spacing:2px}
+</style></head><body><div id="app">
+<section id="home" class="screen on"><div class="header"><div class="logo"><span>🧠</span>UMBRAL</div><div class="id"><h1 id="userName">OSCAR</h1><p id="version">v2.7</p></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0"><button class="day" id="btnWake" onclick="askWake()" style="width:28px;height:28px;border-radius:10px;font-size:14px">🌅</button><button class="day" onclick="askSleep()" style="width:28px;height:28px;border-radius:10px;font-size:14px">🌙</button><div id="wakeLabel" style="display:none;font-size:8px;font-weight:900;color:#5ca872;text-align:right;line-height:1;margin-top:2px"></div></div></div>
+<div id="ptsDisplay" style="text-align:center;font-size:11px;font-weight:900;margin:-6px 0 10px;letter-spacing:.02em;cursor:pointer" onclick="openTrofeos()"></div>
+<div class="hero"><button class="reg" onclick="openRegister()"><div class="hi">🎯</div><div><div class="ht">Registrar</div><div class="hs">Mente + impulso</div></div></button><div style="display:flex;flex-direction:column;gap:8px"><button class="zen" style="min-height:0;flex:2" onclick="openWellbeing()"><div style="font-size:22px">🧘</div><div style="font-size:15px;font-weight:900">Bienestar</div></button><button class="zen" style="min-height:0;flex:1;padding:10px 12px" onclick="exercise()"><div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:18px">🏋️ <span style="font-size:13px;font-weight:700">Ejercicio</span></span><span id="lastExAgo" style="font-size:10px;color:var(--faint)"></span></div></button><button class="zen" style="min-height:0;flex:1;padding:10px 12px" onclick="microActivity()"><div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:18px">⚡ <span style="font-size:13px;font-weight:700">Micro</span></span><span id="lastMicroAgo" style="font-size:10px;color:var(--faint)"></span></div></button></div></div>
+<div id="emoGrid" class="emos"></div>
+<div class="sec"><div class="st"><strong>⚡ Sustancias y regulación</strong><small>1 toque = 1 evento</small></div><div id="quickRow" class="row"></div></div>
+
+<div class="sec"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="font-size:11px;color:var(--muted);font-weight:900;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap">📍 Activo:</span><span id="placeLbl" style="font-size:15px;font-weight:900;color:var(--blue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">sin lugar</span></div><div id="placeRow" class="row"></div></div>
+
+<div class="work"><button class="start" id="startWorkBtn" onclick="openWork()">🟢 Iniciar trabajo</button><button class="stop" onclick="stopWork()">🔴 <span id="workTxt">Parar trabajo</span></button></div>
+
+<div class="actions"><button class="act" style="background:var(--gold2);border:1.5px solid var(--acl,#e8c97a)" onclick="craving()"><h4 style="color:var(--gold)">🤍 Craving</h4><p>Intensidad 1–5 y misión</p></button><button class="act" onclick="openPulse()"><h4>📈 Pulso del día</h4><p>Análisis y misión activa</p></button></div>
+<div class="live"><button class="lc" onclick="openEstadoFisico()"><div class="top">🌡️</div><div id="lCrav" class="num" style="font-size:13px">—</div><div class="txt">estado físico</div></button><button class="lc" onclick="tab('evol')"><div class="top">🏆</div><div id="lAch" class="num">0</div><div class="txt">logros</div></button><button class="lc" onclick="tab('territories')"><div class="top">🚬</div><div id="lSmoke" class="num">—</div><div class="txt">último</div></button></div>
+<div class="pulse" onclick="openTrofeos()" style="background:linear-gradient(145deg,#fff9ec,#fff5d6)"><strong style="color:var(--gold)">🏆 Trofeos y Puntos</strong> <span style="font-size:11px;color:var(--faint)">· toca para ver tu progreso</span><p id="pulse" style="color:var(--muted)">Registrar antes de actuar ya es progreso.</p></div><div id="homeTL"></div></section>
+
+<section id="evol" class="screen"><div class="topbar"><button class="back" onclick="tab('home')">←</button><div class="title">📋 Evolutivo</div><button class="x" onclick="tab('home')">✕</button></div><div class="card"><h3>Ciclo activo</h3><div id="cycleSum" class="muted"></div></div><div class="card"><h3>Historial</h3><div id="days"></div></div><div class="card"><h3>3 días / semana</h3><div id="trend" class="muted"></div></div></section>
+<section id="territories" class="screen"><div class="topbar"><button class="back" onclick="tab('home')">←</button><div class="title">🗺️ Territorios</div><button class="x" onclick="tab('home')">✕</button></div><div class="card muted">Cada territorio tiene estado, misión y trofeo. Rojo = vulnerable, amarillo = en disputa, verde = conquistable.</div><div id="territoryList"></div></section>
+<section id="sos" class="screen"><div class="topbar"><button class="back" onclick="tab('home')">←</button><div class="title">🆘 SOS</div><button class="x" onclick="tab('home')">✕</button></div><div class="card muted" style="font-size:12px">Toca el estado que sientes. Lee las micro-tareas. Guarda solo si quieres registrar el episodio.</div><div id="sosGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div></section>
+<section id="trofeos" class="screen"><div class="topbar"><button class="back" onclick="tab('home')">←</button><div class="title">🏆 Trofeos</div><button class="x" onclick="tab('home')">✕</button></div><div id="trofeosBody"></div></section>
+<section id="config" class="screen"><div id="cfgBody"></div><div class="topbar"><button class="back" onclick="tab('home')">←</button><div class="title">⚙️ Config</div><button class="x" onclick="tab('home')">✕</button></div></section>
+
+<nav class="nav"><button id="n-home" class="on" onclick="tab('home')"><span>🏠</span>Home</button><button id="n-evol" onclick="tab('evol')"><span>📋</span>Evol.</button><button id="n-territories" onclick="tab('territories')"><span>🗺️</span>Territ.</button><button id="n-sos" onclick="tab('sos')"><span>🆘</span>SOS</button><button id="n-config" onclick="tab('config')"><span>⚙️</span>Config</button></nav>
+<div id="sheetWrap" class="sheetWrap" onclick="outer(event)"><div class="sheet"><div class="handle"></div><div id="sheet"></div></div></div><div id="toast" class="toast"></div></div>
+<script>
+const STORE='umbral_v25';const ver='v2.7';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const tm=()=>Date.now();
+const fmt=t=>new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+const dateF=t=>new Date(t).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'});
+const ago=t=>{let m=Math.floor((tm()-t)/60000);if(m<1)return'ahora';if(m<60)return m+'m';if(m<1440)return Math.floor(m/60)+'h';return Math.floor(m/1440)+'d';};
+
+let D=load(),last=0,exType='',exMuscle=[],crInt=0;
+
+function fresh(){return{
+  profile:{name:'OSCAR',age:''},basal:{},
+  records:{minCig:null,minIqos:null,minAlc:null,maxEx:0,totalCravHeld:0},
+  pts:{total:0},
+  current:{cycleId:uid(),cycleStart:tm(),lastPlace:'',work:null,wakeLocked:false,wakeLabel:'',ptsStart:100},
+  events:[],closures:[]
+};}
+function load(){try{let d=JSON.parse(localStorage.getItem(STORE));return d||fresh();}catch(e){return fresh();}}
+function save(){
+  try{localStorage.setItem(STORE,JSON.stringify(D));}catch(e){ok('⚠️ Error guardando: '+e.message);}
+  render();
+}
+window.addEventListener('beforeunload',function(){
+  try{localStorage.setItem(STORE,JSON.stringify(D));}catch(e){}
+});
+function ok(m){let x=document.getElementById('toast');x.textContent=m;x.classList.add('on');clearTimeout(ok._t);ok._t=setTimeout(()=>x.classList.remove('on'),1500);}
+
+// ── EVENTOS ──
+function add(type,value,extra){
+  extra=extra||{};
+  let n=tm();if(n-last<250)return;last=n;
+  D.events.unshift({id:uid(),timestamp:n,time:fmt(n),cycleId:D.current.cycleId,
+    type,value,placeActive:D.current.lastPlace||'',workActive:D.current.work?D.current.work.type:'',...extra});
+  save();ok('✓');
+}
+
+// ── FULLSCREEN SHEET ──
+function sheet(h){
+  document.getElementById('sheet').innerHTML=h;
+  document.getElementById('sheetWrap').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeSheet(){
+  document.getElementById('sheetWrap').classList.remove('on');
+  document.body.style.overflow='';
+}
+function outer(e){if(e.target.id==='sheetWrap')closeSheet();}
+
+// ── TABS ──
+function tab(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));
+  let nb=document.getElementById('n-'+id);if(nb)nb.classList.add('on');
+  closeSheet();render();
+}
+
+// ── DATOS ──
+const EMOS=[
+  {e:'😊',t:'Bien',k:'bien'},{e:'🙂',t:'Estable',k:'estable'},
+  {e:'😐',t:'Plano',k:'plano'},{e:'😔',t:'Triste',k:'triste'},
+  {e:'😓',t:'Estrés',k:'estres'},{e:'😟',t:'Preocup.',k:'preocupado'},
+  {e:'😖',t:'Angustia',k:'angustia'},{e:'😤',t:'Enojo',k:'enojo'},
+];
+const COG={
+  bien:[
+    {e:'☮️',t:'Paz',desc:'Ausencia de tensión. Sistema nervioso en reposo activo.',feel:'Cuerpo ligero, respiración natural, sin urgencia.',intenta:'Señalar que estás seguro y en balance.',manejo:'Ancla este momento. Nota qué lo generó.',accion:'Registra qué hiciste antes de llegar aquí.'},
+    {e:'🙏',t:'Gratitud',desc:'Reconocimiento consciente de algo valioso presente.',feel:'Calor en el pecho, apertura, menos enfoque en lo que falta.',intenta:'Equilibrar la narrativa interna negativa.',manejo:'Escribe una cosa concreta por la que la sientes.',accion:'Díselo a alguien o escríbelo ahora.'},
+    {e:'🔍',t:'Claridad',desc:'Estado mental en que las prioridades se ven sin niebla.',feel:'Energía enfocada, menos ruido mental.',intenta:'Aprovechar un momento de baja interferencia cognitiva.',manejo:'Actúa en esto ahora. La claridad es temporal.',accion:'Toma una decisión pendiente mientras dura.'},
+    {e:'🤝',t:'Conexión',desc:'Sentido de pertenencia o sintonía con alguien.',feel:'Menos soledad, más apertura.',intenta:'Satisfacer necesidad básica de vínculo.',manejo:'Nombra con quién te sentiste conectado.',accion:'Protege esa relación o momento.'},
+    {e:'💪',t:'Orgullo',desc:'Reconocimiento de un logro propio real.',feel:'Postura erguida, energía, confianza.',intenta:'Reforzar conducta que funcionó.',manejo:'Permite recibirlo sin minimizarlo.',accion:'Nombra exactamente qué hiciste bien.'},
+  ],
+  estable:[
+    {e:'⚙️',t:'Funcional',desc:'Operas con eficiencia aunque sin entusiasmo.',feel:'Neutral, capaz, sin altibajos.',intenta:'Mantener operación básica.',manejo:'Buen momento para tareas técnicas.',accion:'Aprovecha para lo que requiere concentración.'},
+    {e:'😌',t:'Tranquilo',desc:'Baja activación, sin amenaza ni urgencia.',feel:'Lentitud agradable, poca necesidad de acción.',intenta:'Restaurar después de estrés.',manejo:'No lo interrumpas buscando estímulo.',accion:'Descansa o haz algo placentero.'},
+    {e:'⚖️',t:'Neutro',desc:'Sin carga emocional clara en ninguna dirección.',feel:'Vacío limpio, ni bien ni mal.',intenta:'Procesar sin datos emocionales activos.',manejo:'Observa sin juzgar.',accion:'Registra y sigue.'},
+    {e:'🎯',t:'Presente',desc:'Atención anclada al aquí y ahora.',feel:'Sensaciones vívidas, tiempo más lento.',intenta:'Procesamiento directo sin mediación narrativa.',manejo:'Protégelo. Es regulador natural.',accion:'Nota 3 cosas sensoriales ahora mismo.'},
+  ],
+  plano:[
+    {e:'🕳️',t:'Vacío',desc:'Ausencia de motivación o sentido en el momento.',feel:'Peso interno, dificultad para iniciar.',intenta:'Señalar fatiga profunda o que algo falta.',manejo:'Moverse físicamente puede romperlo.',accion:'Sal o muévete 5 minutos.'},
+    {e:'😑',t:'Aburrimiento',desc:'Falta de estimulación con baja tolerancia a eso.',feel:'Inquietud, necesidad de hacer algo.',intenta:'Empujarte hacia acción o estímulo.',manejo:'Alto riesgo de cigarro o scroll aquí.',accion:'¿Vas a actuar automático? Regístralo.'},
+    {e:'🤖',t:'Automático',desc:'Operas en piloto automático sin conciencia.',feel:'Tiempo que pasa sin registrarlo.',intenta:'Ahorrar energía cognitiva.',manejo:'Este estado precede a muchos consumos.',accion:'¿Qué estabas haciendo sin darte cuenta?'},
+    {e:'🔌',t:'Desconexión',desc:'Sensación de estar desconectado de ti mismo.',feel:'Distancia, como ver desde afuera.',intenta:'Protegerte de sobrecarga emocional.',manejo:'Contacto físico o sensorial ayuda.',accion:'Pies al piso, objeto en mano, nómbralo.'},
+  ],
+  triste:[
+    {e:'🚪',t:'Abandono',desc:'Sensación de quedar solo o de no importar.',feel:'Hueco en el pecho, urgencia de contacto.',intenta:'Activar sistema de apego para reconexión.',manejo:'No mandes mensajes desde este estado.',accion:'Escribe 1 persona disponible para ti ahora.'},
+    {e:'💔',t:'Rechazo',desc:'Percepción de no ser aceptado o elegido.',feel:'Dolor social real, vergüenza.',intenta:'Procesar amenaza al vínculo.',manejo:'El rechazo activa consumo como analgésico.',accion:'¿Es rechazo real o interpretación?'},
+    {e:'🏝️',t:'Soledad',desc:'Ausencia de conexión significativa.',feel:'Aislamiento interno, no ser entendido.',intenta:'Señalar necesidad de vínculo auténtico.',manejo:'La soledad es diferente a estar solo.',accion:'¿Qué tipo de conexión necesitas ahora?'},
+    {e:'🕯️',t:'Duelo',desc:'Procesamiento de una pérdida real o simbólica.',feel:'Ondas de tristeza, recuerdos, fatiga.',intenta:'Integrar la pérdida.',manejo:'Necesita tiempo, no soluciones.',accion:'Permite la ola. Siempre pasa.'},
+    {e:'🌅',t:'Nostalgia',desc:'Melancolía agridulce por algo del pasado.',feel:'Calor y tristeza mezclados.',intenta:'Mantener vínculos con identidad pasada.',manejo:'Observa qué extrañas exactamente.',accion:'¿Qué necesitas que ese recuerdo te da?'},
+  ],
+  estres:[
+    {e:'⚡',t:'Presión',desc:'Carga de demandas que excede recursos percibidos.',feel:'Tensión muscular, respiración corta.',intenta:'Movilizarte para responder.',manejo:'Reduce la lista a 1 sola tarea.',accion:'¿Qué es lo único que importa ahora?'},
+    {e:'🌊',t:'Saturación',desc:'Sobrecarga de información o tareas.',feel:'Parálisis, querer escapar.',intenta:'Avisarte que llegaste al límite.',manejo:'Para. No añadas nada.',accion:'Escribe todo lo pendiente. Sácalo del loop.'},
+    {e:'📊',t:'Comparación',desc:'Evaluación automática contra otros.',feel:'Insuficiencia, envidia.',intenta:'Ubicarte en jerarquía social.',manejo:'La comparación usa datos incompletos.',accion:'¿Qué sabes de verdad sobre esa persona?'},
+    {e:'😤',t:'Irritación',desc:'Activación por algo que viola tus límites.',feel:'Tensión mandibular, impaciencia.',intenta:'Señalar que algo viola tu espacio.',manejo:'Baja la voz antes de hablar.',accion:'¿Qué límite específico se cruzó?'},
+    {e:'🎯',t:'Exigencia',desc:'Estándar interno muy alto que genera presión crónica.',feel:'Nunca suficiente, miedo al error.',intenta:'Mantener calidad y control.',manejo:'La exigencia te mueve pero te agota.',accion:'¿Qué sería suficientemente bueno aquí?'},
+  ],
+  preocupado:[
+    {e:'😨',t:'Miedo',desc:'Señal de amenaza. Real o imaginada, el cuerpo no distingue.',feel:'Aceleración cardíaca, alerta.',intenta:'Prepararte para el peligro.',manejo:'Define el miedo exactamente.',accion:'¿Qué es lo más probable que pase?'},
+    {e:'❓',t:'Incertidumbre',desc:'Falta de información para predecir.',feel:'Incomodidad, pensamiento circular.',intenta:'Buscar certeza aunque no esté disponible.',manejo:'La tolerancia a no saber es entrenable.',accion:'Escribe lo que SÍ sabes ahora.'},
+    {e:'💀',t:'Fatalismo',desc:'Certeza anticipada del peor desenlace.',feel:'Pesadez, resignación.',intenta:'Sentir control anticipando el dolor.',manejo:'Anticipar dolor duele igual que vivirlo.',accion:'¿Cuántas veces catastrofizaste y no pasó?'},
+    {e:'👎',t:'Insuficiencia',desc:'Creencia de no tener lo necesario.',feel:'Vergüenza, evitación.',intenta:'Protegerte del fracaso no intentando.',manejo:'Insuficiencia y dificultad no son lo mismo.',accion:'¿Qué parte SÍ puedes hacer ahora?'},
+    {e:'🔒',t:'Inseguridad',desc:'Duda sobre el propio valor en contexto específico.',feel:'Hipervigilancia, necesidad de aprobación.',intenta:'Proteger imagen ante evaluación negativa.',manejo:'La inseguridad no es evidencia de incompetencia.',accion:'¿Qué habilidad tuya es real e independiente?'},
+  ],
+  angustia:[
+    {e:'⚠️',t:'Amenaza',desc:'Activación de pelea/huida sin peligro claro.',feel:'Cuerpo tenso, listo para atacar o huir.',intenta:'Prepararte ante peligro imaginado.',manejo:'Escanea el cuarto. Nombra 5 objetos.',accion:'6 respiraciones: 4 inhala, 6 exhala.'},
+    {e:'🌀',t:'Desesperación',desc:'Sensación de que no hay salida posible.',feel:'Colapso interno, visión de túnel.',intenta:'Señalar que los recursos se agotaron.',manejo:'La desesperación miente. Es un estado.',accion:'Una sola cosa. La más pequeña. Hazla.'},
+    {e:'🚨',t:'Urgencia',desc:'Presión de actuar ahora aunque no sea necesario.',feel:'No puedo esperar, todo es para ya.',intenta:'Movilizarte ante amenaza de tiempo.',manejo:'La urgencia artificial es madre del consumo.',accion:'¿Es realmente urgente o se siente urgente?'},
+    {e:'🔄',t:'Loop',desc:'La mente repite la misma escena sin datos nuevos.',feel:'Pensamiento circular, atascado.',intenta:'Resolver algo sin solución ahora.',manejo:'Nombra el loop. Activa corteza prefrontal.',accion:'"No necesito resolver esto ahora." Dilo.'},
+    {e:'⚡',t:'Autocastigo',desc:'Dureza interna para controlarte.',feel:'Crítica constante, vergüenza.',intenta:'Motivarte por miedo al error.',manejo:'Aumenta consumo. No funciona.',accion:'¿Se lo dirías a alguien que quieres?'},
+  ],
+  enojo:[
+    {e:'🔥',t:'Rabia',desc:'Activación máxima del sistema de defensa.',feel:'Calor, fuerza, impulso de acción.',intenta:'Proteger un límite violado.',manejo:'No decidas nada en rabia.',accion:'Sal del espacio. No envíes ese mensaje.'},
+    {e:'😬',t:'Irritación',desc:'Activación de bajo grado por algo que roza tus límites.',feel:'Tensión, respuestas cortas.',intenta:'Señalar que algo viola tu espacio.',manejo:'Dilo directo y calmado antes de que escale.',accion:'¿Qué límite específico se cruzó?'},
+    {e:'🧱',t:'Frustración',desc:'Bloqueo entre lo que quieres y lo que pasa.',feel:'Tensión, impulso detenido.',intenta:'Empujarte a encontrar otra ruta.',manejo:'Busca alternativa, no cambia la situación.',accion:'¿Qué puedes cambiar de tu acción?'},
+    {e:'💢',t:'Resentimiento',desc:'Rabia guardada que fermenta.',feel:'Amargura, distancia, revivir la escena.',intenta:'Protegerte sin confrontar.',manejo:'Te pesa más a ti que al otro.',accion:'¿Qué necesitabas que no obtuviste?'},
+    {e:'💥',t:'Explosión',desc:'Desbordamiento emocional súbito.',feel:'Pérdida de control, arrepentimiento.',intenta:'Liberar presión acumulada.',manejo:'Señal de que algo se guardó demasiado.',accion:'¿Cuándo empezó a acumularse?'},
+    {e:'🤛',t:'Impotencia',desc:'Enojo sin salida — quieres cambiar algo y no puedes.',feel:'Rabia hacia adentro, trampa.',intenta:'Señalar pérdida de agencia.',manejo:'Separa lo que puedes y no puedes controlar.',accion:'¿Qué parte sí está en tu control?'},
+  ],
+};
+
+const places=[
+  ['🏠','Casa'],['🚗','Coche'],['🩺','Consultorio'],['🏥','Hospital'],
+  ['💻','Admin'],['☕','Café'],['🍽️','Restaurante'],['🍺','Bar'],
+  ['🏞️','Parque'],['🚶','Caminando'],['🛏️','Cama'],['📍','Otro']
+];
+const SUBS=[
+  {id:'cigarro',em:'🚬',nm:'Cigarro'},
+  {id:'iqos',em:'💨',nm:'IQOS'},
+  {id:'alcohol',em:'🍺',nm:'Alcohol'},
+  {id:'mota',em:'🌿',nm:'Mota'},
+  {id:'cafe',em:'☕',nm:'Café'},
+];
+
+// Último evento de cualquier tipo GLOBAL (no solo ciclo activo)
+function lastGlobal(type,subtype){
+  let ev=D.events.filter(e=>e.type===type&&(!subtype||e.subtype===subtype));
+  return ev.length?ev[0].timestamp:null;
+}
+
+// ── EMOCIONES ──
+function emotion(e,t,k){
+  add('emotion',t,{emoji:e,emotionPrimary:k});
+  let subs=COG[k]||[];
+  if(!subs.length)return;
+  let opts=subs.map((s,i)=>'<div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--soft);border-radius:14px;margin-bottom:8px;cursor:pointer" onclick="showSubDetail(\''+k+'\','+i+')">'
+    +'<span style="font-size:28px;flex-shrink:0">'+s.e+'</span>'
+    +'<div><div style="font-size:15px;font-weight:700">'+s.t+'</div>'
+    +'<div style="font-size:12px;color:var(--muted)">'+s.desc.slice(0,55)+'...</div></div>'
+    +'<span style="margin-left:auto;color:var(--faint);font-size:18px">›</span></div>').join('');
+  sheet('<div class="sh"><div><h2>'+e+' '+t+'</h2><p>Guardado. Profundizar opcional.</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +opts
+    +'<button class="btn sec" style="margin-top:8px" onclick="closeSheet()">Cerrar sin profundizar</button>');
+}
+function showSubDetail(k,idx){
+  let s=COG[k][idx];if(!s)return;
+  add('cognitive',s.t,{emoji:s.e,emotionPrimary:k,emotionCognitive:s.t});
+  renderSubSheet(k,idx,false);
+}
+// Store sub context globally to avoid string quoting issues
+let _subCtx={k:'',idx:0,done:false};
+function renderSubSheet(k,idx,accionDone){
+  _subCtx={k,idx,done:accionDone};
+  let s=COG[k][idx];if(!s)return;
+  let doneHtml=accionDone
+    ?'<div style="color:var(--green);font-weight:700;font-size:14px">✅ Acción completada +3pts</div>'
+    :'<button class="btn" style="background:var(--blue);padding:10px" onclick="subAccionDoneCtx()">✓ Ya lo hice (+3pts)</button>';
+  sheet('<div class="sh"><div><h2>'+s.e+' '+s.t+'</h2><p>+1pt guardado</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<div class="card"><h3>Qué es</h3><p class="muted">'+s.desc+'</p>'
+    +'<button style="background:none;border:none;color:var(--faint);font-size:11px;cursor:pointer;margin-top:4px" onclick="renderSubSheet(_subCtx.k,_subCtx.idx,_subCtx.done)">🔄 Otra perspectiva</button></div>'
+    +'<div class="card"><h3>Cómo se siente</h3><p class="muted">'+s.feel+'</p></div>'
+    +'<div class="card"><h3>Cómo manejarlo</h3><p class="muted">'+s.manejo+'</p></div>'
+    +'<div class="card" style="background:var(--blue2)">'
+    +'<p style="font-weight:700;color:var(--blue);font-size:14px;margin-bottom:10px">→ '+s.accion+'</p>'
+    +doneHtml
+    +'</div>'
+    +'<button class="btn sec" onclick="closeSheet()">Cerrar</button>');
+}
+function subAccionDoneCtx(){subAccionDone(_subCtx.k,_subCtx.idx);}
+function subAccionDone(k,idx){
+  let s=COG[k][idx];if(!s)return;
+  add('accion_done','Acción: '+s.t,{emoji:'✅',pts:3,cogKey:k,cogIdx:idx});
+  _subCtx.done=true;
+  renderSubSheet(k,idx,true);
+  ok('✅ +3pts');
+}
+
+// ── REGISTRO MENTE + CEREBRO ──
+let _regMind='';
+function openRegister(){
+  _regMind='';
+  let lastMind=lastGlobal('mind');
+  let lastBrain=lastGlobal('automatism');
+  let minds=['🟢 Presente','🔵 Pasado','🟠 Futuro','🟣 Fantasía','🔄 Loop','🤷 No sé'];
+  let brains=['🚬 Fumar','💨 IQOS','🍺 Tomar','🌿 Mota','📱 Scroll','🔇 Aislarme',
+              '💬 Escribir','❤️ Validación','🍔 Comer','😴 Apagarme','🎯 Controlar futuro','⚡ Castigarme','🤷 No sé'];
+  let mOpts=minds.map((o,i)=>'<button class="opt" id="m'+i+'" onclick="pickMind(\''+o+'\','+i+')">'
+    +'<span style="font-size:18px;display:block">'+o.split(' ')[0]+'</span>'
+    +o.split(' ').slice(1).join(' ')+'</button>').join('');
+  let bOpts=brains.map((o,i)=>'<button class="opt" id="b'+i+'" onclick="pickBrain(\''+o+'\','+i+')">'
+    +'<span style="font-size:18px;display:block">'+o.split(' ')[0]+'</span>'
+    +o.split(' ').slice(1).join(' ')+'</button>').join('');
+  sheet('<div class="sh"><div><h2>🎯 Registrar</h2>'
+    +(lastMind?'<p>Último registro: '+ago(lastMind)+'</p>':'<p>Primer registro del ciclo</p>')
+    +'</div><button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<div class="card"><h3>🧭 ¿Dónde está tu mente?</h3><div class="grid2">'+mOpts+'</div></div>'
+    +'<div class="card" id="brainCard" style="display:none"><h3>🧠 ¿Qué quiere hacer tu cerebro?</h3><div class="grid2">'+bOpts+'</div></div>'
+    +'<div class="card" id="companiaCard" style="display:none"><h3>¿Con quién estás? <span style="font-size:11px;color:var(--faint)">opcional</span></h3>'
+    +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">'
+    +COMP_OPTS.map((o,i)=>'<button class="opt" id="comp'+i+'" onclick="pickComp('+i+')">'
+      +'<span style="font-size:22px;display:block">'+o[1]+'</span>'+o[2]+'</button>').join('')
+    +'</div>'
+    +'<button class="btn sec" style="margin-top:8px" onclick="closeSheet()">Guardar y cerrar</button></div>');
+}
+function pickMind(val,idx){
+  _regMind=val;
+  for(let i=0;i<6;i++){let b=document.getElementById('m'+i);if(b)b.classList.remove('sel');}
+  let s=document.getElementById('m'+idx);if(s)s.classList.add('sel');
+  add('mind',val,{emoji:'🧭',mindDirection:val});
+  let bc=document.getElementById('brainCard');
+  if(bc){bc.style.display='';bc.scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+function pickBrain(val,idx){
+  for(let i=0;i<13;i++){let b=document.getElementById('b'+i);if(b)b.classList.remove('sel');}
+  let s=document.getElementById('b'+idx);if(s)s.classList.add('sel');
+  add('automatism',val,{emoji:'🧠',automaticImpulse:val,mindDirection:_regMind});
+  // Mostrar compañía como paso opcional
+  setTimeout(()=>{
+    let bc=document.getElementById('companiaCard');
+    if(bc){bc.style.display='';bc.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  },200);
+}
+
+// ── SUSTANCIAS ──
+function qact(k,id,n,i){
+  if(id==='alcohol')return openAlcohol();
+  if(id==='exercise')return exercise();
+  if(id==='micro')return microActivity();
+  add('substance',n,{emoji:i,subtype:id});
+  let p=PTS_MAP[id]||0;
+  if(p<0)ok('🚬 '+n+' · '+p+' pts');
+}
+const COMP_OPTS=[['solo','🧍','Solo'],['acompanado','👥','Con alguien'],['social','🎉','Reunión social']];
+function askCompania(subNm){
+  let opts=COMP_OPTS.map((o,i)=>'<button class="opt" onclick="saveCompaniaIdx('+i+')">'
+    +'<span style="font-size:26px;display:block;margin-bottom:4px">'+o[1]+'</span>'+o[2]+'</button>').join('');
+  sheet('<div class="sh"><div><h2>'+subNm+' ✓</h2><p>¿Con quién? Opcional.</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px">'+opts+'</div>'
+    +'<button class="btn sec" style="margin-top:8px;text-align:center;display:block" onclick="closeSheet()">Omitir</button>');
+}
+function pickComp(idx){
+  let o=COMP_OPTS[idx];if(!o)return;
+  document.querySelectorAll('[id^="comp"]').forEach(b=>b.classList.remove('sel'));
+  let btn=document.getElementById('comp'+idx);if(btn)btn.classList.add('sel');
+  // Actualizar último evento de automatism
+  let last=D.events.find(ev=>ev.type==='automatism');
+  if(last){last.compania=o[0];last.companiaEmoji=o[1];localStorage.setItem(STORE,JSON.stringify(D));}
+  add('compania',o[2],{emoji:o[1],companiaVal:o[0]});
+  setTimeout(()=>closeSheet(),300);
+}
+function saveCompaniaIdx(idx){
+  let o=COMP_OPTS[idx];if(!o)return;
+  let last=D.events.find(ev=>ev.type==='substance');
+  if(last){last.compania=o[0];last.companiaEmoji=o[1];localStorage.setItem(STORE,JSON.stringify(D));}
+  closeSheet();
+}
+
+function openAlcohol(){
+  const AD=[{nm:'Ultra',k:110},{nm:'Victoria',k:140},{nm:'Vino tinto',k:125},
+    {nm:'Vino blanco',k:120},{nm:'Mezcal',k:65},{nm:'Whisky',k:70},{nm:'Cerveza',k:180},{nm:'Otro',k:100}];
+  let opts=AD.map((a,i)=>'<button class="opt" onclick="saveAlc('+i+')">'
+    +'<span style="font-size:18px;display:block">🍺</span>'
+    +'<div style="font-size:13px;font-weight:700">'+a.nm+'</div>'
+    +'<div style="font-size:10px;color:var(--faint)">'+a.k+'kcal</div></button>').join('');
+  sheet('<div class="sh"><div><h2>🍺 Alcohol</h2><p>1 toque = 1 bebida.</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<div class="grid2">'+opts+'</div>');
+  window._AD=AD;
+}
+function saveAlc(i){
+  let a=(window._AD||[])[i];if(!a)return;
+  add('substance','Alcohol',{emoji:'🍺',subtype:'alcohol',drink:a.nm,kcal:a.k});
+  closeSheet();askCompania('Alcohol');
+}
+
+// ── BIENESTAR ──
+const WELLBEING_DATA=[
+  {e:'☮️',t:'Paz',desc:'Sistema nervioso en reposo activo. Baja cortisol.',accion:'Nota qué lo generó. Repítelo.'},
+  {e:'🙏',t:'Gratitud',desc:'Contrarresta el sesgo negativo del cerebro.',accion:'Escribe una cosa concreta.'},
+  {e:'🔍',t:'Claridad',desc:'Mente sin niebla. Momento ideal para decisiones.',accion:'Actúa en algo importante mientras dura.'},
+  {e:'🤝',t:'Conexión',desc:'Satisface necesidad básica de vínculo. Protege contra consumo.',accion:'Protege esa relación.'},
+  {e:'🌊',t:'Flow',desc:'Absorción total. Alto regulador. Tiempo desaparece.',accion:'Nota qué actividad lo produjo.'},
+  {e:'🌿',t:'Naturaleza',desc:'Contacto natural. Baja cortisol. Activa parasimpático.',accion:'Quédate 5 minutos más.'},
+  {e:'🏃',t:'Movimiento',desc:'Sube dopamina y serotonina. Protector directo contra craving.',accion:'¿Cuánto tiempo? Registrarlo revela patrones.'},
+  {e:'😴',t:'Descanso',desc:'Recuperación real. El cuerpo procesa y consolida.',accion:'¿Cuánto dormiste? El patrón importa.'},
+  {e:'💪',t:'Orgullo sano',desc:'Refuerza conducta que funcionó.',accion:'Nómbralo exactamente. Sin minimizar.'},
+  {e:'😊',t:'Disfrute',desc:'El cerebro necesita recompensa real para no buscarla en automatismos.',accion:'¿Qué lo generó? Repítelo.'},
+];
+function openWellbeing(){
+  let opts=WELLBEING_DATA.map((w,i)=>'<div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--soft);border-radius:14px;margin-bottom:8px;cursor:pointer" onclick="saveWellbeing('+i+')">'
+    +'<span style="font-size:26px;flex-shrink:0">'+w.e+'</span>'
+    +'<div><div style="font-size:15px;font-weight:700">'+w.t+'</div>'
+    +'<div style="font-size:12px;color:var(--muted)">'+w.desc+'</div></div></div>').join('');
+  sheet('<div class="sh"><div><h2>🧘 Bienestar</h2><p>Registra lo que sí te regula.</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'+opts);
+}
+let _wbIdx=0;
+function saveWellbeing(idx){
+  _wbIdx=idx;
+  let w=WELLBEING_DATA[idx];
+  add('wellbeing',w.t,{emoji:w.e,wellbeingType:w.t});
+  updateRecords();
+  sheet('<div class="sh"><div><h2>'+w.e+' '+w.t+'</h2><p>Guardado ✓ · +3pts</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<div class="card"><p class="muted">'+w.desc+'</p></div>'
+    +'<div class="card" style="background:var(--green2)">'
+    +'<p style="font-weight:700;color:var(--green);margin-bottom:10px">→ '+w.accion+'</p>'
+    +'<button class="btn" style="background:var(--green);padding:10px" id="wbAccBtn" onclick="wellbeingAccionDone()">✓ Ya lo hice (+3pts)</button>'
+    +'</div>'
+    +'<button class="btn sec" onclick="closeSheet()">Cerrar</button>');
+}
+function wellbeingAccionDone(){
+  let w=WELLBEING_DATA[_wbIdx];if(!w)return;
+  add('accion_done','Acción: '+w.t,{emoji:'✅',pts:3,accionTipo:w.t});
+  let btn=document.getElementById('wbAccBtn');
+  if(btn){btn.textContent='✅ Hecho +3pts';btn.style.background='var(--green)';btn.disabled=true;}
+  ok('✅ +3pts · acción completada');
+}
+
+// ── MICRO-ACTIVIDAD ──
+function microActivity(){
+  let mOpts=[
+    {o:'🪜 Escaleras',p:2},{o:'🚶 Caminar al coche',p:2},
+    {o:'🤸 Estiramiento',p:2},{o:'😮‍💨 Respiración',p:2},
+    {o:'🏋️ Sentadillas',p:3},{o:'🌊 Agua fría',p:3},
+    {o:'🧹 Mover el cuerpo',p:2},{o:'📍 Otro',p:2},
+  ];
+  sheet('<div class="sh"><div><h2>⚡ Micro-actividad</h2><p>Pequeño movimiento. Sí cuenta.</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<div class="grid2">'
+    +mOpts.map(function(x){return '<button class="opt" style="position:relative" onclick="saveMicro(\'' +x.o+ '\',' +x.p+ ')">'
+      +'<span style="position:absolute;top:5px;right:7px;font-size:9px;font-weight:900;color:#3a9a5c;line-height:1">+' +x.p+ 'pts</span>'
+      +'<span style="font-size:20px;display:block;margin-top:8px">' +x.o.split(' ')[0]+ '</span>'
+      +x.o.split(' ').slice(1).join(' ')+'</button>';}).join('')
+    +'</div>');
+}
+function saveMicro(o,p){
+  add('micro',o,{emoji:'⚡',microType:o,microPts:p});
+  closeSheet();
+  ok('⚡ '+o+' · +'+p+'pts');
+}
+
+// ── EJERCICIO (múltiples grupos musculares + calorías + esfuerzo) ──
+const EX_META={
+  '🏋️ Pesas':    {kcal_min:5.5, ef:'💪💪💪 Alto',    efv:3},
+  '🏃 Cardio':   {kcal_min:8.0, ef:'🔥🔥🔥 Alto',    efv:3},
+  '🚶 Caminata': {kcal_min:3.5, ef:'🟢 Moderado',    efv:1},
+  '🤸 Movilidad':{kcal_min:2.5, ef:'🟡 Bajo',        efv:1},
+  '⚙️ Funcional':{kcal_min:7.0, ef:'💪💪 Alto',      efv:3},
+  '🐕 Paseo Mika':{kcal_min:3.0,ef:'🟢 Moderado',    efv:1},
+  '🧘 Yoga':     {kcal_min:2.5, ef:'🟡 Moderado',    efv:1},
+  '🏊 Nado':     {kcal_min:7.5, ef:'🔥🔥🔥 Alto',    efv:3},
+};
+function exercise(){
+  exType='';exMuscle=[];
+  let exTypes=['🏋️ Pesas','🏃 Cardio','🚶 Caminata','🤸 Movilidad','⚙️ Funcional','🐕 Paseo Mika','🧘 Yoga','🏊 Nado'];
+  let btns=exTypes.map((x,i)=>{
+    let m=EX_META[x]||{};
+    return '<button class="opt" id="ex'+i+'" onclick="pickExType(\''+x+'\','+i+')" style="position:relative">'
+      +'<span style="font-size:20px;display:block">'+x.split(' ')[0]+'</span>'
+      +x.split(' ').slice(1).join(' ')
+      +'<div style="font-size:9px;color:var(--muted);margin-top:3px;line-height:1.3">~'+m.kcal_min+' kcal/min<br><span style="font-size:8px">'+m.ef+'</span></div>'
+      +'</button>';
+  }).join('');
+  sheet('<div class="sh"><div><h2>🏋️ Ejercicio</h2><p>Tipo → grupo → duración.</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<div class="card"><h3>Tipo</h3><div class="grid2">'+btns+'</div></div>'
+    +'<div id="exFlow"></div>');
+}
+function pickExType(t,idx){
+  exType=t;exMuscle=[];
+  for(let i=0;i<8;i++){let b=document.getElementById('ex'+i);if(b)b.classList.remove('sel');}
+  let s=document.getElementById('ex'+idx);if(s)s.classList.add('sel');
+  let needsMuscle=t.includes('Pesas')||t.includes('Funcional');
+  if(needsMuscle){
+    document.getElementById('exFlow').innerHTML='<div class="card"><h3>Grupos musculares <span style="font-size:11px;color:var(--muted)">(selecciona uno o varios)</span></h3><div class="grid2" id="muscleGrid">'
+      +['💪 Pecho','🔙 Espalda','🦵 Pierna','🤷 Hombro','💪 Brazo','🏋️ Full body','🫀 Core','— Otro'].map((m,i)=>
+        '<button class="opt" id="mu'+i+'" onclick="toggleMuscle(\''+m+'\','+i+')">'
+        +'<span style="font-size:18px;display:block">'+m.split(' ')[0]+'</span>'
+        +m.split(' ').slice(1).join(' ')+'</button>').join('')
+      +'</div>'
+      +'<button class="btn sec" style="margin-top:8px" onclick="showMinutes()">Continuar a duración →</button></div>';
+  }else{
+    showMinutes();
+  }
+}
+function toggleMuscle(m,idx){
+  let btn=document.getElementById('mu'+idx);
+  if(!btn)return;
+  let i=exMuscle.indexOf(m);
+  if(i>=0){exMuscle.splice(i,1);btn.classList.remove('sel');}
+  else{exMuscle.push(m);btn.classList.add('sel');}
+}
+function showMinutes(){
+  let cur=document.getElementById('exFlow');if(!cur)return;
+  // Remove continue button if exists
+  let cb=cur.querySelector('.btn.sec');
+  let existingMin=document.getElementById('minCard');
+  if(existingMin)return;
+  cur.innerHTML+='<div class="card" id="minCard"><h3>Duración</h3><div class="grid2">'
+    +[15,30,45,60,75,90].map(m=>'<button class="opt" onclick="saveEx('+m+')">'+m+' min</button>').join('')
+    +'<button class="opt wide" onclick="customMin()">⌨️ Personalizado</button></div></div>';
+}
+function customMin(){
+  document.getElementById('exFlow').innerHTML+='<div class="card">'
+    +'<input id="minEx" class="input" type="number" inputmode="numeric" placeholder="Minutos">'
+    +'<button class="btn" onclick="saveEx(+document.getElementById(\'minEx\').value||0)">Guardar</button></div>';
+}
+function saveEx(m){
+  let meta=EX_META[exType]||{kcal_min:4,ef:'—',efv:1};
+  let kcalEx=Math.round((meta.kcal_min||4)*(m||0));
+  add('exercise',exType||'Ejercicio',{emoji:'🏋️',exerciseType:exType,muscles:exMuscle.join(', '),minutes:m||0,kcal:kcalEx,esfuerzo:meta.ef});
+  updateRecords();
+  closeSheet();
+  ok('🏋️ Ejercicio guardado · ~'+kcalEx+' kcal · +5pts');
+}
+
+// ── TRABAJO BLOQUEADO ──
+function openWork(){
+  if(D.current.work){
+    let dur=Math.floor((tm()-D.current.work.start)/60000);
+    sheet('<div class="sh"><div><h2>🟢 Trabajando</h2><p>'+D.current.work.type+' · '+dur+' min</p></div>'
+      +'<button class="x" onclick="closeSheet()">✕</button></div>'
+      +'<div class="card muted">Sesión activa desde las '+fmt(D.current.work.start)+'</div>'
+      +'<button class="btn" style="background:var(--red)" onclick="stopWork()">🔴 Parar trabajo</button>'
+      +'<button class="btn sec" onclick="closeSheet()">Seguir trabajando</button>');
+    return;
+  }
+  sheet('<div class="sh"><div><h2>🟢 Iniciar trabajo</h2><p>Elige tipo de sesión.</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div><div class="grid2">'
+    +['🩺 Consultorio','🏥 Hospital','💻 Administrativo'].map(o=>
+      '<button class="opt" onclick="startWork(\''+o+'\')">'
+      +'<span style="font-size:22px;display:block">'+o.split(' ')[0]+'</span>'
+      +o.split(' ').slice(1).join(' ')+'</button>').join('')+'</div>');
+}
+function startWork(tipo){
+  D.current.work={type:tipo,start:tm()};
+  add('work_start','Inicio '+tipo,{emoji:'🟢',workType:tipo});
+  closeSheet();
+}
+function stopWork(){
+  if(!D.current.work){ok('No hay trabajo activo');return;}
+  let w=D.current.work,dur=Math.round((tm()-w.start)/60000);
+  D.current.work=null;
+  add('work_end','Fin '+w.type,{emoji:'🔴',duration:dur,workType:w.type});
+  closeSheet();
+}
+
+// ── CRAVING (flujo completo Cedí/Aguanté) ──
+function craving(){
+  crInt=0;
+  // NO agrega evento aquí — solo al elegir
+  let brains=['🚬 Fumar','💨 IQOS','🍺 Alcohol','🌿 Mota','📱 Scroll','🍔 Comer','💬 Escribir','🔇 Aislarme'];
+  sheet('<div class="sh"><div><h2>🤍 Craving</h2><p>¿Qué está pasando?</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<div class="card"><h3>Intensidad 1–5</h3><div class="grid5">'
+    +[1,2,3,4,5].map(n=>'<button id="cr'+n+'" class="opt" onclick="setCr('+n+')">'+n+'</button>').join('')
+    +'</div></div>'
+    +'<div class="card"><h3>¿Qué quiere tu cerebro?</h3><div class="grid2">'
+    +brains.map((o,i)=>'<button class="opt" id="cv'+i+'" onclick="pickCrav(this,\''+o+'\')">'
+      +'<span style="font-size:18px;display:block">'+o.split(' ')[0]+'</span>'
+      +o.split(' ').slice(1).join(' ')+'</button>').join('')
+    +'</div></div>'
+    +'<div id="cravResult" style="display:none">'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">'
+    +'<button class="btn" style="background:var(--green);margin-top:0" onclick="cravHeld()">🏅 Aguanté</button>'
+    +'<button class="btn" style="background:var(--red);margin-top:0" onclick="cravYield()">😔 Cedí</button>'
+    +'</div>'
+    +'<button class="btn sec" style="margin-top:6px" onclick="cravingDepth()">🔍 Profundizar antes de decidir</button>'
+    +'</div>');
+}
+let _cravTarget='';
+function setCr(n){
+  crInt=n;
+  for(let i=1;i<=5;i++){let d=document.getElementById('cr'+i);if(d)d.classList.toggle('sel',i<=n);}
+}
+function pickCrav(btn,o){
+  _cravTarget=o;
+  document.querySelectorAll('[id^="cv"]').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  let cr=document.getElementById('cravResult');if(cr)cr.style.display='block';
+}
+function cravHeld(){
+  add('craving','Craving aguantado',{emoji:'🏅',intensity:crInt,target:_cravTarget,held:true});
+  D.records=D.records||{};
+  D.records.totalCravHeld=(D.records.totalCravHeld||0)+1;
+  save();
+  closeSheet();ok('🏅 +10pts · craving aguantado! Total: '+(D.records.totalCravHeld));
+}
+function cravYield(){
+  // Guardar craving cedido
+  let n=tm();
+  D.events.unshift({id:uid(),timestamp:n,time:fmt(n),cycleId:D.current.cycleId,
+    type:'craving',value:'Craving cedido',emoji:'😔',intensity:crInt,target:_cravTarget,held:false,
+    placeActive:D.current.lastPlace||'',workActive:D.current.work?D.current.work.type:''});
+  // Sumar sustancia correspondiente (timestamp +1ms para no colisionar)
+  let subMap={'🚬 Fumar':'cigarro','💨 IQOS':'iqos','🍺 Alcohol':'alcohol','🌿 Mota':'mota'};
+  let subId=subMap[_cravTarget];
+  if(subId){
+    let s=SUBS.find(x=>x.id===subId);
+    if(s){
+      D.events.unshift({id:uid(),timestamp:n+1,time:fmt(n),cycleId:D.current.cycleId,
+        type:'substance',value:s.nm,emoji:s.em,subtype:subId,fromCraving:true,
+        placeActive:D.current.lastPlace||'',workActive:D.current.work?D.current.work.type:''});
+    }
+  }
+  last=n+2;
+  save();ok('😔 Registrado sin culpa.');
+  closeSheet();
+}
+function cravingDepth(){
+  sheet('<div class="sh"><div><h2>🤍 Profundizar</h2><p>Misión de tolerancia.</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<div class="card"><h3>Lo que está pasando</h3>'
+    +'<p class="muted">Un craving dura 10–15 min si no actúas. Tu cerebro pide reducir incomodidad, no el cigarro en sí.</p></div>'
+    +'<div class="card"><h3>Micro-tareas</h3>'
+    +['Pies al piso. Siente el peso. Ancla al presente.',
+      'Espera 10 min sin decidir nada. Pon un timer.',
+      'Cambia de lugar o postura. Rompe el loop.'
+    ].map((t,i)=>'<div class="opt" style="text-align:left;font-weight:400;font-size:13px;margin-bottom:6px;cursor:pointer" id="ct'+i+'" onclick="toggleCT(\'ct\','+i+')">'
+      +'<span id="ctn'+i+'" style="display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--blue2);color:var(--blue);text-align:center;line-height:22px;font-size:12px;font-weight:900;margin-right:8px">'+(i+1)+'</span>'+t+'</div>').join('')
+    +'</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">'
+    +'<button class="btn" style="background:var(--green);margin-top:0" onclick="cravHeld()">🏅 Aguanté</button>'
+    +'<button class="btn" style="background:var(--red);margin-top:0" onclick="cravYield()">😔 Cedí</button>'
+    +'</div>');
+}
+function toggleCT(p,i){
+  let el=document.getElementById(p+i);if(!el)return;
+  el.classList.toggle('sel');
+  let num=document.getElementById(p+'n'+i);
+  if(num)num.textContent=el.classList.contains('sel')?'✓':(i+1);
+}
+
+// ── WAKE / SLEEP ──
+function askWake(){
+  if(D.current.wakeLocked){ok('🌅 Ya registraste: '+D.current.wakeLabel);return;}
+  sheet('<div class="sh"><div><h2>🌅 Despertar</h2><p>Inicia el ciclo.</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<p class="muted" style="font-size:13px;margin-bottom:8px">Ajusta si no lo pusiste en el momento.</p>'
+    +'<input id="wakeTime" class="input" type="time" value="'+fmt(tm())+'">'
+    +'<button class="btn" onclick="doWake()">Guardar despertar</button>');
+}
+const SQ_DATA=[
+  {v:'super',e:'🌟',t:'Super'},{v:'profundo',e:'😴',t:'Profundo'},
+  {v:'bien',e:'🙂',t:'Bien'},{v:'regular',e:'😑',t:'Regular'},
+  {v:'interrumpido',e:'😤',t:'Interrumpido'},{v:'mal',e:'😵',t:'Mal'},
+  {v:'pesadilla',e:'😨',t:'Pesadilla'},{v:'muypoco',e:'🥴',t:'Muy poco'},
+];
+const WK_DATA=[
+  {v:'fresco',e:'✨',t:'Fresco'},{v:'cargado',e:'🧱',t:'Cargado'},
+  {v:'ansioso',e:'😰',t:'Ansioso'},{v:'energia',e:'⚡',t:'Con energía'},
+  {v:'singanas',e:'😶',t:'Sin ganas'},{v:'dolorido',e:'🤕',t:'Dolorido'},
+];
+function doWake(){
+  let t=document.getElementById('wakeTime').value;if(!t)return;
+  D.current.wakeLocked=true;D.current.wakeLabel=t;
+  add('wake','Despertar',{emoji:'🌅',wakeTime:t});
+  let lbl=document.getElementById('wakeLabel');
+  if(lbl){lbl.textContent=t;lbl.style.display='block';}
+  closeSheet();
+  // Paso 1: cómo dormiste
+  let sqOpts=SQ_DATA.map((s,i)=>'<button class="opt" onclick="saveSleepQ('+i+')">'
+    +'<span style="font-size:24px;display:block;margin-bottom:3px">'+s.e+'</span>'
+    +'<div style="font-size:12px">'+s.t+'</div></button>').join('');
+  sheet('<div class="sh"><div><h2>😴 ¿Cómo dormiste?</h2><p>Toca uno.</p></div>'
+    +'<button class="x" onclick="showWakeFeeling()">Omitir →</button></div>'
+    +'<div class="grid2" style="margin-top:8px">'+sqOpts+'</div>');
+}
+function saveSleepQ(idx){
+  let s=SQ_DATA[idx];if(!s)return;
+  add('sleep_quality',s.t,{emoji:s.e,sleepQual:s.v});
+  showWakeFeeling();
+}
+function showWakeFeeling(){
+  let wkOpts=WK_DATA.map((w,i)=>'<button class="opt" onclick="saveWakeFeeling('+i+')">'
+    +'<span style="font-size:24px;display:block;margin-bottom:3px">'+w.e+'</span>'
+    +'<div style="font-size:12px">'+w.t+'</div></button>').join('');
+  sheet('<div class="sh"><div><h2>🌅 ¿Cómo amaneciste?</h2><p>Toca uno.</p></div>'
+    +'<button class="x" onclick="closeSheet()">Omitir</button></div>'
+    +'<div class="grid2" style="margin-top:8px">'+wkOpts+'</div>');
+}
+function saveWakeFeeling(idx){
+  let w=WK_DATA[idx];if(!w)return;
+  add('wake_feeling',w.t,{emoji:w.e,wakeVal:w.v});
+  closeSheet();ok(w.e+' Mañana registrada · +1pt');
+}
+function askSleep(){
+  sheet('<div class="sh"><div><h2>🌙 Dormir</h2><p>Cierra el ciclo.</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<input id="sleepTime" class="input" type="time" value="'+fmt(tm())+'">'
+    +'<button class="btn" onclick="doSleep()">Cerrar día 🌙</button>');
+}
+function doSleep(){
+  let s=makeSummary(D.current.cycleId);
+  updateRecordsOnClose(s);
+  D.closures.unshift(s);
+  // Comprimir eventos de ciclos >30 días (mantener solo summary, no detalle)
+  compressOldEvents();
+  D.events.unshift({id:uid(),timestamp:tm(),time:fmt(tm()),cycleId:D.current.cycleId,
+    type:'sleep',value:'Dormir',emoji:'🌙',placeActive:D.current.lastPlace});
+  D.current={cycleId:uid(),cycleStart:tm(),lastPlace:D.current.lastPlace,
+    work:null,wakeLocked:false,wakeLabel:''};
+  save();closeSheet();daySummary(s);
+}
+function compressOldEvents(){
+  let cutoff=tm()-30*24*3600*1000;
+  // Solo comprimir si hay más de 500 eventos y el más viejo es >30 días
+  if(D.events.length>500){
+    let old=D.events.filter(e=>e.timestamp<cutoff);
+    if(old.length>200){
+      D.events=D.events.filter(e=>e.timestamp>=cutoff);
+    }
+  }
+}
+
+// ── RECORDS ──
+function updateRecords(){
+  D.records=D.records||{};
+}
+function updateRecordsOnClose(s){
+  D.records=D.records||{};
+  if(s.cig>0&&(D.records.minCig===null||D.records.minCig===undefined||s.cig<D.records.minCig)){
+    D.records.minCig=s.cig;
+    D.records.minCigDate=s.date;
+  }
+  if(s.ex>0&&s.ex>=(D.records.maxEx||0)){
+    D.records.maxEx=s.ex;
+    D.records.maxExDate=s.date;
+  }
+}
+
+// ── SUMMARY ──
+function makeSummary(cid){
+  let ev=D.events.filter(e=>e.cycleId===cid);
+  let sub=ev.filter(e=>e.type==='substance');
+  let cig=sub.filter(e=>e.subtype==='cigarro').length;
+  let iq=sub.filter(e=>e.subtype==='iqos').length;
+  let alc=sub.filter(e=>e.subtype==='alcohol').length;
+  let mota=sub.filter(e=>e.subtype==='mota').length;
+  let ex=ev.filter(e=>e.type==='exercise').reduce((a,e)=>a+(+e.minutes||0),0);
+  let cr=ev.filter(e=>e.type==='craving').length;
+  let crHeld=ev.filter(e=>e.type==='craving'&&e.held).length;
+  let emo=ev.filter(e=>e.type==='emotion');
+  let bar=emo.slice().reverse().map(e=>e.emoji||'•').join('');
+  let mis=ev.filter(e=>e.type==='mission_done').length;
+  // Territorio más frecuente para cigarro
+  let smokePlaces={};
+  sub.filter(e=>e.subtype==='cigarro').forEach(e=>{if(e.placeActive)smokePlaces[e.placeActive]=(smokePlaces[e.placeActive]||0)+1;});
+  let topTerritory=Object.entries(smokePlaces).sort((a,b)=>b[1]-a[1])[0]?.[0]||'—';
+  // Emoción antes de cigarro (ventana 30 min)
+  let emoBeforeCig=[];
+  sub.filter(e=>e.subtype==='cigarro').forEach(se=>{
+    let before=emo.filter(e=>se.timestamp-e.timestamp>0&&se.timestamp-e.timestamp<1800000);
+    if(before.length){let nearest=before.sort((a,b)=>(se.timestamp-a.timestamp)-(se.timestamp-b.timestamp))[0];if(nearest)emoBeforeCig.push(nearest.emotionPrimary);}
+  });
+  let topEmoBefore=emoBeforeCig.length?Object.entries(emoBeforeCig.reduce((m,e)=>{m[e]=(m[e]||0)+1;return m;},{})).sort((a,b)=>b[1]-a[1])[0][0]:null;
+  let alcKcal=ev.filter(e=>e.type==='substance'&&e.subtype==='alcohol'&&e.kcal).reduce((a,e)=>a+(e.kcal||0),0);
+  return{id:uid(),cycleId:cid,date:dateF(tm()),emojiBar:bar,cig,iq,alc,mota,ex,cr,crHeld,alcKcal,
+    total:ev.length,mis,topTerritory,topEmoBefore,insights:getInsights(ev,{cig,cr,crHeld,ex,topTerritory,topEmoBefore})};
+}
+
+function getTendencia(){
+  let days=D.closures.length;
+  if(days<2)return null; // sin tendencia aún
+  let result={days,insights:[],propósitos:[]};
+  let last=D.closures.slice(0,Math.min(days,7));
+  let avgCig=(last.reduce((a,c)=>a+(c.cig||0),0)/last.length).toFixed(1);
+  let avgCr=(last.reduce((a,c)=>a+(c.cr||0),0)/last.length).toFixed(1);
+  let totEx=last.reduce((a,c)=>a+(c.ex||0),0);
+  let totCravHeld=last.reduce((a,c)=>a+(c.crHeld||0),0);
+  // Día 3+: primera intervención
+  if(days>=2){
+    let trend=D.closures[0].cig<D.closures[1].cig?'✅ Menos cigarros que ayer':'📊 Sin cambio visible todavía';
+    result.insights.push(trend);
+    result.insights.push('Promedio cigarros: '+avgCig+'/día');
+  }
+  // Día 4+
+  if(days>=3){
+    result.insights.push('Cravings aguantados: '+totCravHeld+' en '+days+' días');
+    if(totEx>0)result.insights.push('Ejercicio acumulado: '+totEx+' min');
+  }
+  // Semana+: análisis fuerte
+  if(days>=6){
+    result.insights.push('Semana completa · promedio craving: '+avgCr+'/día');
+    // Propósitos de semana
+    if(!D.current.semanaProp||D.current.semanaProp.length===0){
+      D.current.semanaProp=[
+        {txt:'Bajar de '+Math.ceil(+avgCig)+' a '+Math.max(1,Math.ceil(+avgCig)-5)+' cigarros diarios',done:false},
+        {txt:'Aguantar '+Math.ceil(+avgCr)+' cravings por día',done:false},
+        {txt:'Registrar estado antes de cada cigarro',done:false},
+      ];
+    }
+    result.propósitos=D.current.semanaProp||[];
+  }
+  return result;
+}
+function getInsights(ev,d){
+  let out=[];
+  if(d.cig>0)out.push('Cigarros: '+d.cig+(d.topTerritory&&d.topTerritory!=='—'?' · más en: '+d.topTerritory:''));
+  if(d.topEmoBefore)out.push('Antes de fumar: '+d.topEmoBefore+' era frecuente');
+  if(d.crHeld>0)out.push('Cravings aguantados: '+d.crHeld+' de '+d.cr);
+  if(d.ex>0)out.push('Ejercicio: '+d.ex+' min');
+  let well=ev.filter(e=>e.type==='wellbeing').length;
+  if(well>0)out.push('Bienestar registrado: '+well+' veces');
+  // Hora del día con más cigarros
+  let smokeHours={};
+  ev.filter(e=>e.type==='substance'&&e.subtype==='cigarro').forEach(e=>{
+    let h=new Date(e.timestamp).getHours();
+    let slot=h<6?'madrugada':h<12?'mañana':h<18?'tarde':'noche';
+    smokeHours[slot]=(smokeHours[slot]||0)+1;
+  });
+  let topHour=Object.entries(smokeHours).sort((a,b)=>b[1]-a[1])[0];
+  if(topHour&&topHour[1]>=2)out.push('Fumas más en la '+topHour[0]+' ('+topHour[1]+' cigarros)');
+  // Compañía más frecuente al fumar
+  let comp={};
+  ev.filter(e=>e.type==='substance'&&e.subtype==='cigarro'&&e.compania).forEach(e=>{comp[e.compania]=(comp[e.compania]||0)+1;});
+  let topComp=Object.entries(comp).sort((a,b)=>b[1]-a[1])[0];
+  if(topComp&&topComp[1]>=2)out.push('Fumas más '+topComp[0]+' ('+topComp[1]+' veces)');
+  // Calidad de sueño del día
+  let sleepQ=ev.find(e=>e.type==='sleep_quality');
+  if(sleepQ&&d.cig>0)out.push('Dormiste '+sleepQ.value+' · '+d.cig+' cigarros hoy');
+  if(!out.length)out.push('Pocos datos. Registra más mañana.');
+  // Comparar con promedio
+  if(D.closures.length>=3){
+    let last7=D.closures.slice(0,7);
+    let avgCig=(last7.reduce((a,c)=>a+c.cig,0)/last7.length).toFixed(1);
+    if(d.cig<+avgCig)out.push('✅ Menos cigarros que tu promedio ('+avgCig+'/día)');
+    else if(d.cig>+avgCig+5)out.push('⚠️ Más cigarros que tu promedio ('+avgCig+'/día)');
+  }
+  return out.slice(0,5);
+}
+
+function daySummary(s){
+  let recordHtml='';
+  if(D.records.minCig!==null&&D.records.minCig!==undefined&&s.cig===D.records.minCig&&D.records.minCig>0){
+    recordHtml='<div class="card" style="background:var(--gold2)"><p style="font-weight:900;color:var(--gold)">🏆 RÉCORD: menos cigarros en un día ('+s.cig+')</p></div>';
+  }
+  sheet('<div class="sh"><div><h2>🌙 Día cerrado</h2><p>'+s.date+'</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +recordHtml
+    +'<div class="card"><h3>Barra emocional</h3><div class="emojiBar">'+(s.emojiBar||'—')+'</div></div>'
+    +'<div class="card"><h3>Contadores</h3><div class="chips">'
+    +'<span class="chip">🚬 '+s.cig+'</span><span class="chip">💨 '+s.iq+'</span>'
+    +'<span class="chip">🌿 '+s.mota+'</span><span class="chip">🍺 '+s.alc+'</span>'
+    +'<span class="chip">🏋️ '+s.ex+'m</span><span class="chip">🤍 '+s.crHeld+'/'+s.cr+' cravings</span>'
+    +(s.alcKcal?'<span class="chip" style="color:var(--red)">🔥 '+s.alcKcal+' kcal alcohol</span>':'')
+    +'</div></div>'
+    +'<div class="card"><h3>Insights</h3>'+s.insights.map(i=>'<p class="muted" style="margin-bottom:6px">• '+i+'</p>').join('')+'</div>'
+    +(s.topTerritory&&s.topTerritory!=='—'?'<div class="card"><h3>Territorio más difícil</h3><p class="muted">'+s.topTerritory+'</p></div>':'')
+    +'<div class="card"><h3>Mañana</h3><p class="muted">🎯 Registrar antes del primer cigarro.<br>🤍 Aguantar un craving 10 min.<br>🏋️ Mover el cuerpo.</p></div>'
+    +'<button class="btn sec" onclick="closeSheet()">Cerrar</button>');
+}
+
+// ── MISIONES (no repetibles en 3 ciclos) ──
+const MISSIONS=[
+  {id:'m1',txt:'Registra antes del primer cigarro del día',pts:3,rep:true},
+  {id:'m2',txt:'Registra tu estado 3 veces hoy',pts:3,rep:true},
+  {id:'m3',txt:'Aguanta un craving completo sin ceder',pts:5,rep:true},
+  {id:'m4',txt:'Registra bienestar al menos una vez',pts:2,rep:true},
+  {id:'m5',txt:'Un trayecto en coche sin fumar',pts:5,rep:false},
+  {id:'m6',txt:'Haz ejercicio y regístralo',pts:4,rep:true},
+  {id:'m7',txt:'Cierra el día tocando Dormir',pts:3,rep:false},
+  {id:'m8',txt:'Registra lugar activo en cada evento',pts:2,rep:false},
+  {id:'m9',txt:'No fumar durante trabajo activo',pts:4,rep:false},
+  {id:'m10',txt:'Registra micro-actividad o ejercicio',pts:2,rep:true},
+  {id:'m11',txt:'Menos cigarros que ayer',pts:5,rep:true},
+  {id:'m12',txt:'Registra emoción antes de fumar',pts:3,rep:true},
+];
+function getDayMissions(){
+  // Misiones no repetibles: no aparecer si salieron en últimos 3 ciclos
+  let recent=D.closures.slice(0,3).flatMap(c=>c.missionsUsed||[]);
+  let available=MISSIONS.filter(m=>m.rep||(recent.indexOf(m.id)<0));
+  let seed=D.current.cycleId.charCodeAt(0)+(D.current.cycleId.charCodeAt(2)||0);
+  return[0,1,2].map(i=>available[(seed+i*4)%available.length]);
+}
+function isMissionDone(m){
+  return D.events.some(e=>e.cycleId===D.current.cycleId&&e.type==='mission_done'&&e.value===m.txt);
+}
+function toggleMission(idx){
+  let m=getDayMissions()[idx];if(!m)return;
+  if(isMissionDone(m)){ok('Ya completada ✓');return;}
+  // Guardar sin llamar render (evita que cierre el sheet)
+  let n=tm();
+  D.events.unshift({id:uid(),timestamp:n,time:fmt(n),cycleId:D.current.cycleId,
+    type:'mission_done',value:m.txt,emoji:'🎯',pts:m.pts,missionId:m.id,
+    placeActive:D.current.lastPlace||'',workActive:D.current.work?D.current.work.type:''});
+  localStorage.setItem(STORE,JSON.stringify(D));
+  // Visual inmediato en el sheet abierto
+  let row=document.getElementById('misRow'+idx);
+  if(row){
+    row.style.background='var(--green2)';
+    row.style.borderLeft='3px solid var(--green)';
+    let ck=row.querySelector('.mis-ck');
+    if(ck){ck.style.background='var(--green)';ck.style.borderColor='var(--green)';ck.style.color='white';ck.textContent='✓';}
+    let txt=row.querySelector('.mis-txt');
+    if(txt){txt.style.textDecoration='line-through';txt.style.color='var(--faint)';}
+  }
+  // Actualizar pts en header sin full render
+  let ptsEl=document.getElementById('ptsDisplay');
+  if(ptsEl){
+    let cyPts=calcCyclePts(D.current.cycleId);
+    ptsEl.innerHTML='<span style="color:'+(cyPts>=100?'#5ca872':'#c97fbf')+'">🌸 '+cyPts+' hoy</span> · <span style="color:#c6a048">⭐ '+calcTotalPts()+' total</span>';
+  }
+  ok('🎯 +'+m.pts+'pts');
+}
+
+// ── PULSO ──
+function pulse(ev){
+  if(D.current.work)return'Trabajo activo: '+D.current.work.type+'. Observa craving y scroll.';
+  let c=ev.filter(e=>e.type==='substance'&&e.subtype==='cigarro').length;
+  let cr=ev.filter(e=>e.type==='craving').length;
+  let w=ev.filter(e=>e.type==='wellbeing').length;
+  let mis=ev.filter(e=>e.type==='mission_done').length;
+  if(mis>=2)return'Llevas '+mis+' misiones hoy. Sólido.';
+  if(cr)return'Registraste '+cr+' craving(s). Tolerar 10 min ya es misión.';
+  if(w)return'Bienestar registrado. La app aprende qué te protege.';
+  if(c)return'Cigarros hoy: '+c+'. Registrar antes de actuar es el objetivo.';
+  return'Registrar antes de actuar ya es progreso real.';
+}
+function openPulse(){
+  let ev=D.events.filter(e=>e.cycleId===D.current.cycleId);
+  let s=makeSummary(D.current.cycleId);
+  let ms=getDayMissions();
+  let misHTML=ms.map((m,i)=>{
+    let done=isMissionDone(m);
+    let bg=done?'background:var(--green2);border-left:3px solid var(--green)':'background:var(--soft)';
+    return '<div id="misRow'+i+'" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;margin-bottom:6px;cursor:pointer;'+bg+'" onclick="toggleMission('+i+')">'
+      +'<div class="mis-ck" style="width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;'+(done?'background:var(--green);color:white':'border:2px solid var(--line);color:var(--faint)')+'">'+( done?'✓':'○')+'</div>'
+      +'<div style="flex:1"><div class="mis-txt" style="font-size:14px;font-weight:700;'+(done?'text-decoration:line-through;color:var(--faint)':'color:var(--text)')+'">'+m.txt+'</div>'
+      +'<div style="font-size:11px;color:var(--gold);margin-top:2px">+'+m.pts+' pts</div></div>'
+      +'</div>';
+  }).join('');
+  // Semanal
+  let weekHtml='';
+  if(D.closures.length>=3){
+    let l7=D.closures.slice(0,7);
+    let avgCig=(l7.reduce((a,c)=>a+c.cig,0)/l7.length).toFixed(1);
+    let totEx=l7.reduce((a,c)=>a+c.ex,0);
+    let totCravHeld=l7.reduce((a,c)=>a+(c.crHeld||0),0);
+    weekHtml='<div class="card"><h3>Tendencia reciente</h3><div class="chips">'
+      +'<span class="chip">🚬 '+avgCig+'/día promedio</span>'
+      +'<span class="chip">🏋️ '+totEx+'m semana</span>'
+      +'<span class="chip">🏅 '+totCravHeld+' cravings aguantados</span>'
+      +'</div></div>';
+  }
+  sheet('<div class="sh"><div><h2>📈 Pulso del día</h2><p>Ciclo activo</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<div class="card"><p class="muted" style="font-size:14px">'+pulse(ev)+'</p></div>'
+    +'<div class="card"><h3>Hoy</h3><div class="chips">'
+    +'<span class="chip">📋 '+ev.length+'</span>'
+    +'<span class="chip">🚬 '+s.cig+'</span>'
+    +'<span class="chip">🌿 '+s.mota+'</span>'
+    +'<span class="chip">🍺 '+s.alc+'</span>'
+    +'<span class="chip">🤍 '+s.crHeld+'/'+s.cr+'</span>'
+    +'<span class="chip">🏋️ '+s.ex+'m</span>'
+    +'</div></div>'
+    +'<div class="card"><h3>🎯 Misiones del ciclo</h3>'+misHTML+'</div>'
+    +weekHtml
+    +'<div class="card"><h3>Insights</h3>'+s.insights.map(i=>'<p class="muted" style="margin-bottom:5px">• '+i+'</p>').join('')+'</div>'
+    +'<button class="btn sec" style="margin-top:4px" onclick="closeSheet()">Cerrar</button>');
+}
+
+// ── SOS (guardado manual) ──
+const SOS_DATA={
+  'Abandono':{e:'🚪',urgencia:'Alta',desc:'Sensación de quedar solo o de no importar. El cerebro activa alarma social intensa aunque no haya peligro real. Alta correlación con consumo de cigarro y alcohol.',tareas:['Escribe 1 persona que sí está disponible ahora. Nombrarlo activa el sistema de apego.','Pon la mano en el pecho. Siente tu latido. Eres tu propio ancla.','No mandes mensajes desde el abandono. Espera 15 min. Luego decides.','Recuerda: la sensación de abandono no es evidencia de abandono real.','Escribe qué necesitas exactamente. Vínculo, validación, presencia.']},
+  'Culpa':{e:'😶',urgencia:'Media',desc:'La culpa excesiva paraliza. La mente la usa para reparar, pero solo aumenta el riesgo de consumo impulsivo. Distingue culpa útil (aprendo) de culpa tóxica (me destruyo).',tareas:['Escribe qué hiciste exactamente. No lo que "eres", sino lo que "hiciste".','¿Qué harías diferente? Eso es aprendizaje, no castigo.','"Puedo reparar sin destruirme." Dilo en voz alta una vez.','¿Hay algo concreto que puedas reparar hoy? Una sola cosa.','Cierra el archivo mental por hoy. Mañana lo retomas con más recursos.']},
+  'Amenaza':{e:'⚠️',urgencia:'Alta',desc:'El cuerpo activa respuesta de pelea/huida aunque el peligro no sea inmediato. El sistema nervioso no distingue amenaza real de percibida — la reacción fisiológica es idéntica.',tareas:['Escanea el cuarto. Nombra 5 objetos en voz alta. Señal de seguridad al sistema nervioso.','Afloja mandíbula, hombros y manos. El cuerpo lleva la señal de alerta.','6 respiraciones: 4 seg inhala, 6 seg exhala. Activa nervio vago.','¿Cuál es la amenaza específica? Nómbrala exactamente.','¿Es real ahora mismo? ¿O anticipada?']},
+  'Autocastigo':{e:'⚡',urgencia:'Alta',desc:'Dureza interna para controlarte. No funciona como motivación. Aumenta cortisol, fatiga cognitiva y riesgo de consumo. El cerebro no aprende bien bajo castigo.',tareas:['Escribe lo que te dices. ¿Se lo dirías a alguien que quieres?','Cambia el tono: "Esto fue difícil" en lugar de "soy un fracaso".','Una acción pequeña hacia adelante ahora mismo.','El autocastigo aumenta el consumo — no lo previene. Es un loop.','¿Qué necesitas ahora? No castigo. ¿Descanso, claridad, apoyo?']},
+  'Angustia':{e:'🌀',urgencia:'Alta',desc:'Activación intensa sin objeto claro. Sistema nervioso en alerta máxima. Puede aparecer sin razón aparente. Señal de sistema sobrecargado, no de peligro real.',tareas:['Pies al piso, peso consciente. Di en voz baja: "Estoy aquí, estoy bien."','No tomes decisiones importantes en este estado.','Agua fría en muñecas o nuca. Reset fisiológico directo.','Pon una mano en el pecho y siente el calor. Ancla al cuerpo.','Si no cede en 15 min considera llamar a alguien de confianza.']},
+  'Sobreanálisis':{e:'🔄',urgencia:'Media',desc:'La mente busca certeza analizando. Cada análisis genera más preguntas. Es un loop cognitivo que consume energía sin producir solución — la solución no está disponible analizando.',tareas:['Timer de 5 min. Solo hasta que suene para seguir pensando.','Escribe el análisis en papel. Sácalo del bucle mental.','¿Necesito decidir esto HOY? Si no, di "no hoy".','Cambia de actividad física ahora. El cuerpo rompe el loop cognitivo.','¿Qué información REAL falta? Si no la tienes, no puedes decidir aún.']},
+  'Loop mental':{e:'🔁',urgencia:'Media',desc:'La mente repite la misma escena sin datos nuevos. Es el modo de resolución de problemas mal aplicado — intentas resolver algo que no tiene solución ahora mismo.',tareas:['Nombra el loop: "Estoy en loop sobre X." Nombrarlo activa corteza prefrontal.','Cambia el medio: si estás sentado muévete, si hay silencio pon música.','"No necesito resolver esto ahora." Di en voz alta dos veces.','Escribe el loop completo en papel — luego ciérralo físicamente.','¿Cuánto tiempo llevas en este loop? Cada minuto más cuesta energía.']},
+  'Miedo':{e:'😨',urgencia:'Alta',desc:'Señal de amenaza percibida. Real o imaginada, el cuerpo activa idéntica respuesta fisiológica. El miedo es útil cuando hay peligro real — el resto del tiempo es un falso positivo.',tareas:['Define exactamente de qué tienes miedo. La claridad reduce la activación.','¿Qué es lo más probable que pase? No lo peor.','Recuerda una vez que sobreviviste algo difícil.','¿El miedo te pide actuar ahora o es anticipatorio?','Respira 4-6: 4 inhala, 6 exhala. Repite 5 veces.']},
+  'Incertidumbre':{e:'❓',urgencia:'Media',desc:'Quieres certeza antes de poder tenerla. La tolerancia a la ambigüedad es entrenable — es una habilidad, no un rasgo fijo. La incertidumbre no es peligrosa, es incómoda.',tareas:['Escribe lo que SÍ sabes ahora. Ancla la mente en lo concreto.','"No sé" es información válida. No es fracaso.','Define una sola acción que sí puedes hacer hoy.','¿Qué es lo peor que podría pasar si no sabes ahora? Probablemente nada urgente.','Practica decir: "Voy a decidir cuando tenga más datos."']},
+  'Fatalismo':{e:'💀',urgencia:'Media',desc:'El cerebro da por hecho el peor desenlace para sentir control anticipado. Anticipar el dolor duele igual que vivirlo — y te cobra la energía dos veces.',tareas:['¿Cuántas veces catastrofizaste y no pasó lo peor?','Escribe el escenario probable vs el catastrófico.','Una acción presente, concreta, pequeña. Rompe el espiral.','¿Qué evidencia real tienes del peor escenario?','Recuerda: el fatalismo es una predicción, no un hecho.']},
+  'Rabia':{e:'🔥',urgencia:'Alta',desc:'Activación máxima del sistema de defensa. La rabia es información — señala un límite violado o una injusticia percibida. El problema es actuar desde ella sin filtro.',tareas:['No envíes ese mensaje. No tomes esa decisión. Espera 20 min.','Sal del espacio físico donde se activó si es posible.','Escribe lo que quieres decir — no lo mandes todavía.','¿Qué límite específico se cruzó? Nómbralo exactamente.','6 respiraciones 4-6 antes de cualquier acción.']},
+  'Soledad':{e:'🏝️',urgencia:'Media',desc:'Ausencia de conexión significativa. Diferente a estar solo — puedes estar rodeado de gente y sentir soledad profunda. Señal de necesidad de vínculo auténtico.',tareas:['¿Qué tipo de conexión necesitas ahora? Ser escuchado, acompañado, entendido.','Escribe a alguien concreto — no para quejarte, solo para conectar.','Haz algo por ti mismo con presencia completa. Autoconexión primero.','La soledad no es permanente. ¿Qué la genera en este momento?','¿Hay algo que estés evitando que te aísla?']},
+  'Burnout':{e:'🪫',urgencia:'Alta',desc:'Agotamiento profundo de recursos físicos, cognitivos y emocionales. No es cansancio — es el sistema en reserva mínima. Requiere recuperación real, no más esfuerzo.',tareas:['Para. No agregues nada a tu lista por las próximas 2 horas.','¿Qué es lo único verdaderamente urgente? Solo eso.','Hidratación, comida real, postura. Necesidades básicas primero.','Delega o pospone una tarea hoy. Practica el límite.','El burnout aumenta consumo de todas las sustancias. Esto es emergencia.']},
+};
+const SOS_EMOJIS={};
+Object.keys(SOS_DATA).forEach(k=>SOS_EMOJIS[k]=SOS_DATA[k].e||'🆘');
+function renderSOS(){
+  document.getElementById('sosGrid').innerHTML=Object.keys(SOS_DATA).map(function(o){
+    var d=SOS_DATA[o];
+    var urg=d.urgencia||'Media';
+    var urgCol=urg==='Alta'?'var(--red)':'var(--gold)';
+    return '<button class="opt" style="position:relative" onclick="sosDetail(\''+o+'\')">'
+      +'<span style="position:absolute;top:5px;right:6px;font-size:8px;font-weight:900;color:'+urgCol+'">'+urg+'</span>'
+      +'<span style="font-size:22px;display:block;margin-top:4px">'+(d.e||'🆘')+'</span>'
+      +'<span style="font-size:12px;font-weight:900">'+o+'</span></button>';
+  }).join('');
+}
+function sosDetail(o){
+  let d=SOS_DATA[o];if(!d)return;
+  let urg=d.urgencia||'Media';
+  let urgCol=urg==='Alta'?'var(--red)':'var(--gold)';
+  let urgBg=urg==='Alta'?'var(--red2)':'var(--gold2)';
+  let tasHtml=d.tareas.map(function(t,i){
+    return '<div class="opt" style="text-align:left;font-weight:400;font-size:13px;margin-bottom:6px;cursor:pointer" id="st'+i+'" onclick="toggleCT(&quot;st&quot;,'+i+')">'
+      +'<span id="stn'+i+'" style="display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--blue2);color:var(--blue);text-align:center;line-height:22px;font-size:12px;font-weight:900;margin-right:8px">'+(i+1)+'</span>'+t+'</div>';
+  }).join('');
+  sheet('<div class="sh"><div><h2>'+(d.e||'🆘')+' '+o+'</h2>'
+    +'<p style="font-size:11px;font-weight:900;color:'+urgCol+'">⚡ Urgencia '+urg+'</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<div class="card" style="background:'+urgBg+';margin-bottom:8px">'
+    +'<p class="muted" style="font-size:13px;line-height:1.6">'+d.desc+'</p></div>'
+    +'<div class="card"><h3>'+d.tareas.length+' micro-tareas · toca para completar</h3>'
+    +tasHtml
+    +'</div>'
+    +'<button class="btn" style="background:var(--red)" onclick="saveSOS(\''+o+'\')">Guardar episodio</button>'
+    +'<button class="btn sec" onclick="closeSheet()">Solo leí, no guardar</button>');
+}
+function saveSOS(o){
+  add('sos',o,{emoji:'🆘',sosType:o});
+  closeSheet();ok('🆘 Episodio guardado');
+}
+
+// ── TERRITORIOS ──
+const TERR_DATA={
+  'Coche':{em:'🚗',mis:['Registra antes de fumar en el coche','Un trayecto completo sin cigarro','Registra tu estado al entrar al coche']},
+  'Casa':{em:'🏠',mis:['Registra dónde fumas en casa','No fumar en el cuarto esta semana','Registra craving en casa sin actuar']},
+  'Consultorio':{em:'🩺',mis:['Registra estado antes de consulta','No fumar entre pacientes','Registra bienestar en consultorio']},
+  'Hospital':{em:'🏥',mis:['Registra estado al entrar al hospital','No fumar en zona hospitalaria','Registra craving en hospital']},
+  'Administrativo':{em:'💻',mis:['Registra estado en trabajo administrativo','No fumar durante sesión de trabajo','Registra qué quiere tu cerebro en trabajo']},
+  'Café':{em:'☕',mis:['Un café sin cigarro esta semana','Registra bienestar en café','Registra craving al ver a otros fumar']},
+  'Bar':{em:'🍺',mis:['Registra alcohol en bar sin cigarro','Registra estado al llegar al bar','Un evento en bar sin fumar']},
+  'Parque':{em:'🏞️',mis:['Registra bienestar en parque','Caminar en parque sin fumar','Conectar con naturaleza en parque']},
+  'Restaurante':{em:'🍽️',mis:['No fumar antes de comer','Registra estado en restaurante','Un restaurante completo sin cigarro']},
+  'Gimnasio':{em:'🏋️',mis:['Registra ejercicio en gimnasio','No fumar antes de entrenar','Registra bienestar post-ejercicio']},
+};
+function renderTerr(){
+  let list=document.getElementById('territoryList');if(!list)return;
+  // Resumen arriba
+  let keys=Object.keys(TERR_DATA);
+  let vuln=0,disp=0,conq=0;
+  keys.forEach(t=>{
+    let ev=D.events.filter(e=>e.placeActive&&e.placeActive.includes(t));
+    let sm=ev.filter(e=>e.type==='substance'&&e.subtype==='cigarro').length;
+    if(sm>=3)vuln++;else if(sm>0)disp++;else if(ev.length>0)conq++;
+  });
+  let summary='<div style="display:flex;gap:8px;margin-bottom:14px">'
+    +'<div class="chip" style="background:var(--red2);color:var(--red)">🔴 '+vuln+' vulnerable</div>'
+    +'<div class="chip" style="background:var(--gold2);color:var(--gold)">🟡 '+disp+' en disputa</div>'
+    +'<div class="chip" style="background:var(--green2);color:var(--green)">🟢 '+conq+' conquistado</div>'
+    +'</div>';
+  list.innerHTML=summary+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+keys.map(t=>{
+    let ev=D.events.filter(e=>e.placeActive&&e.placeActive.includes(t));
+    let sm=ev.filter(e=>e.type==='substance'&&e.subtype==='cigarro').length;
+    let cr=ev.filter(e=>e.type==='craving').length;
+    let total=ev.length;
+    let pct=total>0?Math.max(0,Math.round((1-sm/total)*100)):100;
+    let st,col;
+    if(sm>=3){st='🔴 Vulnerable';col='#cf5f5f';}
+    else if(sm>0){st='🟡 En disputa';col='#c6a048';}
+    else{st='🟢 Conquistado';col='#5ca872';}
+    return '<div class="card" style="cursor:pointer" onclick="terrDetail(\''+t+'\')">'
+      +'<h3>'+TERR_DATA[t].em+' '+t+'</h3>'
+      +'<p class="muted" style="font-size:11px;margin-bottom:8px">'+st+' · '+total+' eventos · toca para detalle</p>'
+      +'<div style="height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:8px">'
+      +'<div style="height:100%;width:'+pct+'%;background:'+col+';border-radius:3px"></div></div>'
+      +'<div class="chips"><span class="chip">🚬 '+sm+'</span><span class="chip">🤍 '+cr+'</span><span class="chip">🟢 '+pct+'%</span></div>'
+      +'</div>';
+  }).join('');
+}
+function terrDetail(t){
+  let td=TERR_DATA[t]||{em:'📍',mis:['Registra aquí','Observa tu estado','Sin cigarro una vez']};
+  let ev=D.events.filter(e=>e.placeActive&&e.placeActive.includes(t));
+  let sm=ev.filter(e=>e.type==='substance'&&e.subtype==='cigarro').length;
+  let cr=ev.filter(e=>e.type==='craving').length;
+  let pct=ev.length>0?Math.max(0,Math.round((1-sm/ev.length)*100)):100;
+  let tro='';
+  if(sm===0&&ev.length>=3)tro='🏆 Territorio limpio 3+ visitas';
+  else if(sm===0&&ev.length>0)tro='⭐ Limpio en este ciclo';
+  else if(cr>0&&sm===0)tro='🎖️ Cravings registrados sin ceder aquí';
+  let misHTML=td.mis.map((m,i)=>{
+    let done=D.events.some(e=>e.cycleId===D.current.cycleId&&e.type==='mission_done'&&e.value===m);
+    return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer" onclick="'+(done?'ok(\'Ya completada\')':'addTerrMis(\''+t+'\','+i+')')+'">'
+      +'<div style="width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;'+(done?'background:var(--green);border-color:var(--green);color:white':'')+'">'+( done?'✓':(i+1))+'</div>'
+      +'<div style="font-size:13px;font-weight:700;'+(done?'text-decoration:line-through;color:var(--faint)':'')+'">'+m+'</div>'
+      +'</div>';
+  }).join('');
+  let evHTML=ev.slice(0,4).map(e=>'<div class="ev"><div class="ico">'+(e.emoji||'•')+'</div>'
+    +'<div class="body"><div class="main">'+e.value+'</div><div class="sub">'+e.time+'</div></div></div>').join('');
+  sheet('<div class="sh"><div><h2>'+td.em+' '+t+'</h2></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +(tro?'<div class="card" style="background:var(--gold2)"><p style="font-weight:900;color:var(--gold)">'+tro+'</p></div>':'')
+    +'<div class="card"><h3>🎯 Misiones aquí</h3>'+misHTML+'</div>'
+    +'<div class="card"><h3>📊 Stats</h3><div class="chips">'
+    +'<span class="chip">📋 '+ev.length+'</span><span class="chip">🚬 '+sm+'</span>'
+    +'<span class="chip">🤍 '+cr+'</span><span class="chip">🟢 '+pct+'%</span></div></div>'
+    +(evHTML?'<div class="card"><h3>Últimos registros</h3>'+evHTML+'</div>':'')
+    +'<button class="btn sec" onclick="closeSheet()">Cerrar</button>');
+}
+function addTerrMis(t,idx){
+  let td=TERR_DATA[t];if(!td)return;
+  add('mission_done',td.mis[idx],{emoji:'🎯',territory:t});
+  closeSheet();setTimeout(()=>terrDetail(t),100);
+}
+
+// ── EVOLUTIVO ──
+function renderEvol(){
+  let s=makeSummary(D.current.cycleId);
+  let days=[s,...D.closures];
+  let cs=document.getElementById('cycleSum');
+  if(cs)cs.innerHTML='Eventos: '+s.total+'<br>🚬 '+s.cig+' · 💨 '+s.iq+' · 🌿 '+s.mota+' · 🍺 '+s.alc+' · 🏋️ '+s.ex+'m · 🤍 '+s.crHeld+'/'+s.cr+'<br>'+s.insights.map(i=>'• '+i).join('<br>');
+  // Records
+  let rec=D.records||{};
+  let recHtml='';
+  if(rec.minCig!==null&&rec.minCig!==undefined)recHtml+='<span class="chip">🏆 Mín cigarros: '+rec.minCig+' ('+( rec.minCigDate||'')+')</span>';
+  if(rec.maxEx)recHtml+='<span class="chip">🏆 Máx ejercicio: '+rec.maxEx+'m</span>';
+  if(rec.totalCravHeld)recHtml+='<span class="chip">🏅 '+rec.totalCravHeld+' cravings aguantados</span>';
+  let recCard=recHtml?'<div class="card"><h3>🏆 Records personales</h3><div class="chips">'+recHtml+'</div></div>':'';
+  let dl=document.getElementById('days');
+  if(dl)dl.innerHTML=recCard+days.map((d,i)=>'<div class="card" style="cursor:pointer" onclick="openClosure('+i+')">'
+    +'<strong>'+d.date+'</strong>'+(i===0?' <span style="font-size:10px;color:var(--blue)">activo</span>':'')
+    +'<div class="emojiBar">'+(d.emojiBar||'—')+'</div>'
+    +'<div class="chips"><span class="chip">🚬 '+d.cig+'</span><span class="chip">🍺 '+d.alc+'</span><span class="chip">🤍 '+(d.crHeld||0)+'/'+(d.cr||0)+'</span></div>'
+    +'</div>').join('');
+  let tr=document.getElementById('trend');
+  if(tr){
+    let tend=getTendencia();
+    if(!tend){tr.innerHTML='<p class="muted" style="font-size:13px">Registra 2+ días para ver tendencia.</p>';return;}
+    let html=tend.insights.map(i=>'<p class="muted" style="margin-bottom:5px">• '+i+'</p>').join('');
+    if(tend.propósitos&&tend.propósitos.length){
+      html+='<div style="margin-top:12px"><div style="font-size:11px;font-weight:900;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px">Propósitos de semana</div>'
+        +tend.propósitos.map((p,i)=>'<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)">'
+          +'<div style="width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;cursor:pointer;'+(p.done?'background:var(--green);border-color:var(--green);color:white':'')+'" onclick="toggleSemanaProp('+i+')">'+(p.done?'✓':'○')+'</div>'
+          +'<div style="font-size:13px;'+(p.done?'text-decoration:line-through;color:var(--faint)':'')+'">'+p.txt+'</div>'
+          +'</div>').join('')
+        +'</div>';
+    }
+    tr.innerHTML=html;
+  }
+}
+function openClosure(idx){
+  let days=[makeSummary(D.current.cycleId),...D.closures];
+  let d=days[idx];if(!d)return;
+  sheet('<div class="sh"><div><h2>📋 '+d.date+'</h2></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<div class="card"><div class="emojiBar">'+(d.emojiBar||'—')+'</div></div>'
+    +'<div class="card"><div class="chips">'
+    +'<span class="chip">🚬 '+d.cig+'</span><span class="chip">💨 '+d.iq+'</span>'
+    +'<span class="chip">🌿 '+(d.mota||0)+'</span><span class="chip">🍺 '+d.alc+'</span>'
+    +'<span class="chip">🏋️ '+d.ex+'m</span>'
+    +'<span class="chip">🤍 '+(d.crHeld||0)+'/'+(d.cr||0)+' cravings</span>'
+    +'<span class="chip">📋 '+d.total+' eventos</span>'
+    +'</div></div>'
+    +'<div class="card">'+( d.insights||[]).map(i=>'<p class="muted" style="margin-bottom:5px">• '+i+'</p>').join('')+'</div>'
+    +'<button class="btn sec" onclick="closeSheet()">Cerrar</button>');
+}
+
+// ── CONFIG (colapsable) ──
+let _cfgOpen={profile:false,basal:false};
+function toggleCfgSection(sec){
+  _cfgOpen[sec]=!_cfgOpen[sec];renderConfig();
+}
+function saveProfile(){
+  let n=document.getElementById('cfgName').value.trim();
+  let a=document.getElementById('cfgAge').value.trim();
+  if(n)D.profile.name=n;if(a)D.profile.age=a;
+  _cfgOpen.profile=false;
+  save();ok('✓ Perfil guardado');
+}
+function saveBasal(){
+  if(!D.basal)D.basal={};
+  ['cigarro','iqos','alcohol','mota','cafe'].forEach(function(id){
+    let d=document.getElementById('bas_'+id+'_d');
+    let w=document.getElementById('bas_'+id+'_w');
+    if(d)D.basal[id+'_d']=parseInt(d.value)||0;
+    if(w)D.basal[id+'_w']=parseInt(w.value)||0;
+  });
+  _cfgOpen.basal=false;
+  save();ok('✓ Basal guardado');
+}
+function renderConfig(){
+  let cfg=document.getElementById('cfgBody');if(!cfg)return;
+  let b=D.basal||{};
+  let subsRows=['cigarro','iqos','alcohol','mota','cafe'].map(id=>{
+    let sObj=SUBS.find(s=>s.id===id);
+    return '<div style="margin-bottom:10px">'
+      +'<div style="font-size:13px;font-weight:700;margin-bottom:5px">'+(sObj?sObj.em+' '+sObj.nm:id)+'</div>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+      +'<div><label style="font-size:11px;color:var(--faint)">Veces/día</label>'
+      +'<input class="input" type="number" inputmode="numeric" min="0" id="bas_'+id+'_d" value="'+(b[id+'_d']||'')+'" placeholder="0"></div>'
+      +'<div><label style="font-size:11px;color:var(--faint)">Días/semana</label>'
+      +'<input class="input" type="number" inputmode="numeric" min="0" max="7" id="bas_'+id+'_w" value="'+(b[id+'_w']||'')+'" placeholder="0"></div>'
+      +'</div></div>';
+  }).join('');
+  cfg.innerHTML=
+    // Perfil
+    '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="toggleCfgSection(\'profile\')">'
+    +'<h3 style="margin:0">👤 Perfil</h3>'
+    +'<div style="font-size:13px;color:var(--muted)">'+(D.profile.name||'—')+' · ✏️</div></div>'
+    +(_cfgOpen.profile?'<div style="margin-top:12px"><input id="cfgName" class="input" placeholder="Nombre" value="'+(D.profile.name||'')+'"><input id="cfgAge" class="input" type="number" placeholder="Edad" value="'+(D.profile.age||'')+'" inputmode="numeric"><button class="btn" onclick="saveProfile()">Guardar</button></div>':'')
+    +'</div>'
+    // Basal
+    +'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="toggleCfgSection(\'basal\')">'
+    +'<h3 style="margin:0">📊 Basal de sustancias</h3><div style="font-size:13px;color:var(--muted)">✏️</div></div>'
+    +(_cfgOpen.basal?'<div style="margin-top:12px">'+subsRows+'<button class="btn sec" onclick="saveBasal()">Guardar basal</button></div>':'')
+    +'</div>'
+    // Datos
+    +'<div class="card"><h3>Datos</h3>'
+    +'<button class="btn sec" onclick="showJSON()">📤 Exportar / copiar JSON</button>'
+    +'<button class="btn sec" onclick="copySummary()">📋 Copiar resumen</button>'
+    +'<button class="btn sec" onclick="resetDay()">🔄 Reiniciar ciclo</button>'
+    +'<button class="btn red" onclick="resetAll()">🗑 Borrar todo</button></div>'
+    +'<div class="card muted" style="font-size:12px;text-align:center">UMBRAL App · '+ver+' · oscar@umbral</div>';
+}
+function showJSON(){
+  let txt=JSON.stringify(D,null,2).replace(/</g,'&lt;');
+  sheet('<div class="sh"><div><h2>📦 Exportar</h2></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<textarea id="jsonBox" class="ta" style="min-height:200px;font-size:11px">'+txt+'</textarea>'
+    +'<button class="btn" onclick="copyEl(\'jsonBox\')">Copiar JSON</button>');
+}
+function copyEl(id){
+  let b=document.getElementById(id);b.select();b.setSelectionRange(0,99999);
+  try{document.execCommand('copy');ok('✓ Copiado');}catch(e){ok('Selecciona manualmente');}
+}
+function copySummary(){
+  let s=makeSummary(D.current.cycleId);
+  let txt='UMBRAL '+ver+'\nEventos: '+s.total+'\nCigarros: '+s.cig+'\nIQOS: '+s.iq+'\nMota: '+s.mota+'\nAlcohol: '+s.alc+'\nEjercicio: '+s.ex+'m\nCraving: '+s.cr+'\n'+s.insights.join('\n');
+  sheet('<div class="sh"><div><h2>📋 Resumen</h2></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<textarea id="sumBox" class="ta">'+txt+'</textarea>'
+    +'<button class="btn" onclick="copyEl(\'sumBox\')">Copiar</button>');
+}
+function resetDay(){
+  sheet('<div class="sh"><div><h2>🔄 Reiniciar ciclo</h2></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<p class="muted" style="margin-bottom:12px">Se borran los eventos del ciclo activo. Los cierres anteriores se conservan.</p>'
+    +'<button class="btn" style="background:#c6a048" onclick="doResetDay()">Sí, reiniciar ciclo</button>'
+    +'<button class="btn sec" onclick="closeSheet()">Cancelar</button>');
+}
+function doResetDay(){
+  // Eliminar eventos del ciclo que se reinicia para limpiar "último X"
+  let oldCid=D.current.cycleId;
+  D.events=D.events.filter(e=>e.cycleId!==oldCid);
+  D.current={cycleId:uid(),cycleStart:tm(),lastPlace:D.current.lastPlace,work:null,
+    wakeLocked:false,wakeLabel:'',ptsStart:100};
+  localStorage.setItem(STORE,JSON.stringify(D));closeSheet();render();ok('✓ Ciclo reiniciado');
+}
+function resetAll(){
+  sheet('<div class="sh"><div><h2>🗑 Borrar todo</h2></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<p class="muted" style="margin-bottom:12px">Se borra TODO. Records, historial, datos. No hay vuelta atrás.</p>'
+    +'<button class="btn" style="background:var(--red)" onclick="doResetAll()">Sí, borrar todo</button>'
+    +'<button class="btn sec" onclick="closeSheet()">Cancelar</button>');
+}
+function doResetAll(){
+  localStorage.removeItem(STORE);D=fresh();
+  localStorage.setItem(STORE,JSON.stringify(D));closeSheet();render();ok('✓ Todo reiniciado');
+}
+function del(id){D.events=D.events.filter(e=>e.id!==id);save();}
+
+// ── TIMELINE EXPANDIBLE ──
+let _tlExpanded=false;
+function toggleTimeline(){
+  _tlExpanded=!_tlExpanded;renderTimeline();
+}
+function renderTimeline(){
+  let cid=D.current.cycleId;
+  let ev=D.events.filter(e=>e.cycleId===cid);
+  let shown=_tlExpanded?ev:ev.slice(0,2);
+  let html=shown.map(e=>
+    '<div class="ev"><div class="ico">'+(e.emoji||'•')+'</div>'
+    +'<div class="body"><div class="main">'+e.value+'</div>'
+    +'<div class="sub">'+e.time+(e.placeActive?' · '+e.placeActive:'')+(e.workActive?' · '+e.workActive:'')+'</div></div>'
+    +'<button class="del" onclick="del(\''+e.id+'\');event.stopPropagation()">✕</button>'
+    +'</div>'
+  ).join('');
+  if(!html)html='<div class="card muted">Sin registros en este ciclo.</div>';
+  if(ev.length>2){
+    html+='<button class="btn sec" style="font-size:12px;padding:8px" onclick="toggleTimeline()">'
+      +(_tlExpanded?'▲ Ver menos':'▼ Ver '+( ev.length-2)+' más')+'</button>';
+  }
+  let el=document.getElementById('homeTL');if(el)el.innerHTML=html;
+}
+
+// ── ESTADO FÍSICO (1 vez por ciclo, al despertar) ──
+const ESTADO_OPTS=[
+  {e:'💪',t:'Descansado',v:'descansado'},
+  {e:'😴',t:'Cansado',v:'cansado'},
+  {e:'😤',t:'Tenso',v:'tenso'},
+  {e:'⚡',t:'Energético',v:'energetico'},
+  {e:'🤕',t:'Dolor',v:'dolor'},
+  {e:'🥴',t:'Resaca',v:'resaca'},
+  {e:'😐',t:'Normal',v:'normal'},
+  {e:'🤒',t:'Enfermo',v:'enfermo'},
+];
+let _estadoSel=[];
+function openEstadoFisico(){
+  let yaReg=D.events.find(e=>e.cycleId===D.current.cycleId&&e.type==='estado_fisico');
+  let tiempoStr='';
+  if(yaReg){let m=Math.floor((tm()-yaReg.timestamp)/60000);tiempoStr=' · '+( m<60?m+'m':Math.floor(m/60)+'h')+' en este estado';}
+  sheet('<div class="sh"><div><h2>🌡️ Estado físico</h2><p>'+(yaReg?yaReg.value+tiempoStr:'¿Cómo está tu cuerpo?')+'</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<div class="grid2">'
+    +ESTADO_OPTS.map((o,i)=>'<button class="opt" id="est'+i+'" onclick="saveEstadoOne('+i+')">'
+      +'<span style="font-size:22px;display:block;margin-bottom:3px">'+o.e+'</span>'
+      +'<div style="font-size:12px">'+o.t+'</div>'
+      +'<div style="font-size:10px;color:#c97fbf">+1pt</div></button>').join('')
+    +'</div>');
+}
+function saveEstadoOne(idx){
+  let o=ESTADO_OPTS[idx];if(!o)return;
+  add('estado_fisico',o.t,{emoji:o.e,estadoVal:o.v});
+  let lbl=document.getElementById('lCrav');
+  if(lbl){lbl.textContent=o.e+' '+o.t;lbl.style.fontSize='13px';}
+  closeSheet();ok(o.e+' '+o.t+' · +1pt');
+}
+
+
+
+// ══ RESPIRAR / PAUSA CONSCIENTE ══
+const RESPIRA=[
+  {e:'😮‍💨',t:'Respiración 4-6',
+   inst:'Inhala por la nariz contando 4 segundos. Exhala por la boca contando 6. Repite 6 veces. Activa el nervio vago directamente y baja la frecuencia cardíaca en 90 segundos.',
+   dur:'~90 segundos'},
+  {e:'🎯',t:'Ancla al presente',
+   inst:'Nombra en voz baja: 3 cosas que ves ahora mismo. 2 cosas que puedes tocar. 1 sonido que escuchas. Tu mente no puede estar en dos lugares al mismo tiempo.',
+   dur:'~60 segundos'},
+  {e:'🌊',t:'Soltar',
+   inst:'Cierra los ojos. Con cada exhale imagina que la tensión sale del cuerpo como agua. No la analices, no la resuelvas. Solo déjala ir con el aire. 4 exhales lentos.',
+   dur:'~60 segundos'},
+  {e:'💛',t:'Abundancia',
+   inst:'Di en voz baja una sola cosa que tienes hoy y que tiene valor. Puede ser pequeña. El cerebro no distingue el tamaño, solo el reconocimiento. Siéntela 10 segundos.',
+   dur:'~30 segundos'},
+  {e:'🦁',t:'Autoestima',
+   inst:'Recuerda una cosa concreta que hiciste bien esta semana. No "ser buena persona" — algo específico que hiciste. Descríbetela internamente con detalle. Eso eres tú.',
+   dur:'~45 segundos'},
+  {e:'☮️',t:'Armonía corporal',
+   inst:'Afloja la mandíbula. Baja los hombros. Abre las manos. El cuerpo lleva el estado emocional — si relajas el cuerpo, la mente recibe señal de que no hay peligro.',
+   dur:'~30 segundos'},
+  {e:'🌱',t:'Intención',
+   inst:'Una sola palabra que quieres que guíe las próximas 2 horas. No una meta — una cualidad: calma, presencia, claridad, fuerza, apertura. Dítela en voz alta dos veces.',
+   dur:'~30 segundos'},
+];
+let _lastRespira=-1;
+function openRespira(){
+  // Rotar — no repetir la misma dos veces seguidas
+  let opts=RESPIRA.map((r,i)=>i).filter(i=>i!==_lastRespira);
+  let seed=Math.floor(tm()/60000)%opts.length;
+  let idx=opts[seed%opts.length];
+  _lastRespira=idx;
+  let r=RESPIRA[idx];
+  sheet('<div class="sh"><div><h2>'+r.e+' '+r.t+'</h2><p>'+r.dur+' · +3pts al completar</p></div>'
+    +'<button class="x" onclick="closeSheet()">✕</button></div>'
+    +'<div class="card" style="background:linear-gradient(145deg,#edf7f0,#f0f9f4)">'
+    +'<p style="font-size:15px;line-height:1.7;color:#2d5a3d;font-weight:500">'+r.inst+'</p>'
+    +'</div>'
+    +'<button class="btn" style="background:#3d7a5a;margin-top:4px" id="respBtn" onclick="saveRespira('+idx+')">✓ Lo hice (+3pts)</button>'
+    +'<button class="btn sec" style="margin-top:6px" onclick="openRespira()">🔄 Otra práctica</button>'
+    +'<button class="btn sec" style="margin-top:6px" onclick="closeSheet()">Cerrar</button>');
+}
+function saveRespira(idx){
+  let r=RESPIRA[idx];if(!r)return;
+  add('pausa_consciente',r.t,{emoji:r.e,respiraTipo:r.t});
+  let btn=document.getElementById('respBtn');
+  if(btn){btn.textContent='✅ Completado +3pts';btn.disabled=true;btn.style.opacity='0.7';}
+  ok('😮‍💨 +3pts · '+r.t);
+}
+// ══ PUNTOS ══
+const PTS_MAP={
+  cigarro:-2, iqos:-1, alcohol:-1, mota:-3,
+  emotion:1, cognitive:1, wellbeing:3, exercise:5, micro:2,
+  craving:0, craving_held_bonus:10, mission_done_bonus:0,
+  wake:1, sleep:5, estado_fisico:1, accion_done:3,
+  pausa_consciente:3, wake_feeling:1, sleep_quality:1,
+};
+function calcCyclePts(cid){
+  let base=(D.current.cycleId===cid?(D.current.ptsStart||100):100);
+  let delta=0;
+  D.events.filter(e=>e.cycleId===cid).forEach(e=>{
+    if(e.type==='substance'){
+      let p=PTS_MAP[e.subtype]||0;
+      delta+=p;
+    } else if(e.type==='craving'){
+      if(e.held)delta+=PTS_MAP.craving_held_bonus;
+    } else if(e.type==='mission_done'){
+      delta+=(e.pts||3);
+    } else {
+      let p=PTS_MAP[e.type]||0;
+      delta+=p;
+    }
+  });
+  return base+delta;
+}
+function calcTotalPts(){
+  let t=D.pts&&D.pts.total?D.pts.total:0;
+  return t+calcCyclePts(D.current.cycleId);
+}
+function addPts(delta, reason){
+  // Actualizar pts totales acumulados
+  if(!D.pts)D.pts={total:0};
+  // No sumamos aquí — se recalcula siempre desde eventos
+  ok((delta>0?'🌸 +':'⚡ ')+delta+' pts · '+reason);
+}
+function toggleSemanaProp(idx){
+  if(!D.current.semanaProp||!D.current.semanaProp[idx])return;
+  D.current.semanaProp[idx].done=!D.current.semanaProp[idx].done;
+  if(D.current.semanaProp[idx].done)add('mission_done','Propósito: '+D.current.semanaProp[idx].txt,{emoji:'🎯',pts:10});
+  save();
+}
+// ── RENDER PRINCIPAL ──
+
+function openTrofeos(){
+  let ev=D.events.filter(e=>e.cycleId===D.current.cycleId);
+  let cyPts=calcCyclePts(D.current.cycleId);
+  let totPts=calcTotalPts();
+  let rec=D.records||{};
+  let trofeos=[];
+  if(rec.minCig!==null&&rec.minCig!==undefined)
+    trofeos.push({e:'🏆',t:'Mínimo cigarros',d:rec.minCig+' en un día'+(rec.minCigDate?' ('+rec.minCigDate+')':'')});
+  if(rec.maxEx)
+    trofeos.push({e:'🏋️',t:'Máximo ejercicio',d:rec.maxEx+' min'+(rec.maxExDate?' ('+rec.maxExDate+')':'')});
+  if((rec.totalCravHeld||0)>=1)
+    trofeos.push({e:'🏅',t:'Primer craving aguantado',d:'El más difícil ya está · '+(rec.totalCravHeld||0)+' total'});
+  if((rec.totalCravHeld||0)>=5)
+    trofeos.push({e:'🦁',t:'Domador de cravings',d:(rec.totalCravHeld||0)+' cravings aguantados'});
+  if(D.closures.length>=3)
+    trofeos.push({e:'📅',t:'3 días registrando',d:'Consistencia en construcción'});
+  if(D.closures.length>=7)
+    trofeos.push({e:'🗓️',t:'Una semana completa',d:'Datos reales para análisis'});
+  let misdone=ev.filter(e=>e.type==='mission_done').length;
+  if(misdone>=3)
+    trofeos.push({e:'🎯',t:'3 misiones en un día',d:'Día de alta conciencia'});
+  // Trofeos de ejercicio
+  let totExKcal=D.events.filter(e=>e.type==='exercise'&&e.kcal).reduce((a,e)=>a+(e.kcal||0),0);
+  if(totExKcal>=500)trofeos.push({e:'🔥',t:'500 kcal quemadas',d:'Total acumulado en ejercicio'});
+  // Trofeo balance: ejercicio vs alcohol
+  let alcKcalTotal=D.events.filter(e=>e.type==='substance'&&e.subtype==='alcohol'&&e.kcal).reduce((a,e)=>a+(e.kcal||0),0);
+  if(totExKcal>0&&totExKcal>=alcKcalTotal&&alcKcalTotal>0)
+    trofeos.push({e:'⚖️',t:'Balance positivo',d:'Quemaste más kcal de las que tomaste en alcohol'});
+  let proximos=[];
+  if(!(rec.totalCravHeld>=1))proximos.push('🏅 Aguanta tu primer craving');
+  if(!D.closures.length)proximos.push('📅 Cierra tu primer día');
+  if(D.closures.length<7)proximos.push('🗓️ 7 días seguidos (llevas '+D.closures.length+')');
+  if(totExKcal<500)proximos.push('🔥 500 kcal en ejercicio (llevas ~'+totExKcal+')');
+  let trofHtml=trofeos.length
+    ?trofeos.map(t=>'<div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--gold2);border-radius:12px;margin-bottom:6px">'
+      +'<span style="font-size:24px">'+t.e+'</span>'
+      +'<div><div style="font-size:14px;font-weight:700">'+t.t+'</div>'
+      +'<div style="font-size:12px;color:var(--muted)">'+t.d+'</div></div></div>').join('')
+    :'<p class="muted">Cierra tu primer día para desbloquear trofeos.</p>';
+  let proxHtml=proximos.length
+    ?proximos.map(p=>'<div style="font-size:13px;color:var(--muted);padding:5px 0;border-bottom:1px solid var(--line)">→ '+p+'</div>').join('')
+    :'';
+  // Balance kcal alcohol vs ejercicio del ciclo activo
+  let cycAlcKcal=ev.filter(e=>e.type==='substance'&&e.subtype==='alcohol'&&e.kcal).reduce((a,e)=>a+(e.kcal||0),0);
+  let cycExKcal=ev.filter(e=>e.type==='exercise'&&e.kcal).reduce((a,e)=>a+(e.kcal||0),0);
+  let balColor=cycExKcal>=cycAlcKcal?'var(--green)':'var(--red)';
+  let balHtml=(cycAlcKcal>0||cycExKcal>0)
+    ?'<div class="card" style="margin-bottom:12px"><h3>⚖️ Balance del ciclo: Ejercicio vs Alcohol</h3>'
+     +'<div style="display:flex;justify-content:space-around;text-align:center;padding:6px 0">'
+     +'<div><div style="font-size:22px;font-weight:900;color:var(--green)">🏋️ '+cycExKcal+'</div><div style="font-size:11px;color:var(--muted)">kcal quemadas</div></div>'
+     +'<div style="font-size:22px;font-weight:900;color:'+balColor+'">'+( cycExKcal>=cycAlcKcal?'✅':'⚠️')+'</div>'
+     +'<div><div style="font-size:22px;font-weight:900;color:var(--red)">🍺 '+cycAlcKcal+'</div><div style="font-size:11px;color:var(--muted)">kcal alcohol</div></div>'
+     +'</div></div>':'' ;
+  // Color por nivel de puntos
+  let ptsColor=cyPts>=120?'#5ca872':cyPts>=100?'#c6a048':'#cf5f5f';
+  let ptsLabel=cyPts>=120?'🌟 Excelente':cyPts>=100?'✅ En balance':'⚠️ Por debajo de base';
+  let body='<div class="card" style="background:linear-gradient(145deg,#fff9ec,#fff5d6)">'
+    +'<div style="display:flex;justify-content:space-around;text-align:center;padding:8px 0">'
+    +'<div><div style="font-size:36px;font-weight:900;color:'+ptsColor+'">'+cyPts+'</div>'
+    +'<div style="font-size:12px;color:var(--muted)">pts hoy</div>'
+    +'<div style="font-size:10px;font-weight:900;color:'+ptsColor+'">'+ptsLabel+'</div></div>'
+    +'<div style="width:1px;background:var(--line);margin:0 8px"></div>'
+    +'<div><div style="font-size:36px;font-weight:900;color:var(--gold)">'+totPts+'</div>'
+    +'<div style="font-size:12px;color:var(--muted)">pts totales</div>'
+    +'<div style="font-size:10px;color:var(--faint)">acumulado histórico</div></div>'
+    +'</div>'
+    +'</div>'
+    +'<div class="card" style="background:var(--soft)">'
+    +'<div style="font-size:12px;font-weight:900;color:var(--muted);margin-bottom:8px;letter-spacing:.06em;text-transform:uppercase">📊 Cómo funcionan los puntos</div>'
+    +'<p style="font-size:13px;color:var(--text);line-height:1.7;margin:0 0 8px"><strong>Partes de 100 puntos cada ciclo.</strong> Entre más alto termines, mejor fue el día.</p>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px">'
+    +'<div style="background:var(--red2);border-radius:10px;padding:8px"><strong>Restan:</strong><br>🚬 Cigarro −2<br>💨 IQOS −1<br>🌿 Mota −3<br>🍺 Alcohol −1</div>'
+    +'<div style="background:var(--green2);border-radius:10px;padding:8px"><strong>Suman:</strong><br>🏋️ Ejercicio +5<br>🏅 Craving aguantado +10<br>🧘 Bienestar +3<br>😮‍💨 Respirar +3<br>🎯 Misión +3-5<br>😊 Emoción +1</div>'
+    +'</div>'
+    +'<p style="font-size:11px;color:var(--faint);margin:8px 0 0;line-height:1.5">Los puntos son un espejo, no un juez. Un día difícil con muchos registros vale más que un día perfecto sin registros.</p>'
+    +'</div>'
+    +balHtml
+    +'<div class="card"><h3>🏆 Trofeos desbloqueados</h3>'+trofHtml+'</div>'
+    +(proxHtml?'<div class="card"><h3>Próximos trofeos</h3>'+proxHtml+'</div>':'');
+  let el=document.getElementById('trofeosBody');
+  if(el)el.innerHTML=body;
+  tab('trofeos');
+}
+
+function render(){
+  document.getElementById('userName').textContent=(D.profile.name||'OSCAR').toUpperCase();
+  document.getElementById('version').textContent=ver;
+  let cyPts=calcCyclePts(D.current.cycleId);
+  let totPts=calcTotalPts();
+  let ptsEl=document.getElementById('ptsDisplay');
+  if(ptsEl)ptsEl.innerHTML='<span style="color:'+(cyPts>=100?'#5ca872':'#c97fbf')+'">🌸 '+cyPts+' hoy</span> · <span style="color:#c6a048">⭐ '+totPts+' total</span>';
+  // Wake label
+  let wl=document.getElementById('wakeLabel');
+  if(wl){if(D.current.wakeLocked&&D.current.wakeLabel){wl.textContent=D.current.wakeLabel;wl.style.display='block';}else wl.style.display='none';}
+  document.getElementById('placeLbl').textContent=D.current.lastPlace?'▸ '+D.current.lastPlace:'sin lugar';
+  // Emociones
+  document.getElementById('emoGrid').innerHTML=EMOS.map(em=>
+    '<button class="emo" onclick="emotion(\''+em.e+'\',\''+em.t+'\',\''+em.k+'\')">'
+    +'<div class="e">'+em.e+'</div><div class="t">'+em.t+'</div></button>').join('');
+  // Lugares
+  document.getElementById('placeRow').innerHTML=places.map(([i,n])=>
+    '<button class="q'+(D.current.lastPlace.includes(n)?' active':'')+'" onclick="D.current.lastPlace=\''+i+' '+n+'\';add(\'place\',\''+n+'\',{emoji:\''+i+'\'})">'
+    +'<div class="i">'+i+'</div><div class="n">'+n+'</div></button>').join('');
+  // Sustancias — último desde EVENTOS GLOBALES, contador desde ciclo activo
+  let cid=D.current.cycleId;
+  document.getElementById('quickRow').innerHTML=SUBS.map(s=>{
+    let cnt=D.events.filter(e=>e.cycleId===cid&&e.type==='substance'&&e.subtype===s.id).length;
+    let lt=D.events.find(e=>e.type==='substance'&&e.subtype===s.id); // GLOBAL
+    let pp2=PTS_MAP[s.id]||0;
+    let kcalXtra='';
+    if(s.id==='alcohol'){
+      let kcalSum=D.events.filter(e=>e.cycleId===cid&&e.type==='substance'&&e.subtype==='alcohol'&&e.kcal).reduce((a,e)=>a+(e.kcal||0),0);
+      if(kcalSum>0)kcalXtra='<div style="font-size:8px;color:#cf5f5f;line-height:1">🔥'+kcalSum+'k</div>';
+    }
+    return '<button class="q" onclick="qact(\'substance\',\''+s.id+'\',\''+s.nm+'\',\''+s.em+'\')">'
+      +'<div style="display:flex;align-items:center;gap:2px;justify-content:center"><span class="i" style="font-size:20px">'+s.em+'</span><span style="font-size:9px;color:'+(pp2<0?'#cf5f5f':'#aaa')+';font-weight:700;line-height:1">'+(pp2<0?pp2:'')+'</span></div>'
+      +'<div class="n">'+s.nm+'</div>'
+      +'<div class="n" style="font-size:15px;font-weight:950;color:var(--text)">'+(cnt||'')+'</div>'
+      +kcalXtra
+      +'<div class="s">'+(lt?ago(lt.timestamp):'')+'</div></button>';
+  }).join('')
+  ;
+  // Trabajo botón
+  document.getElementById('workTxt').textContent=D.current.work?'Trabajando · '+Math.floor((tm()-D.current.work.start)/60000)+'m':'Parar trabajo';
+  let exAgo=document.getElementById('lastExAgo');
+  if(exAgo){let t=lastGlobal('exercise');exAgo.textContent=t?ago(t):'';}
+  let miAgo=document.getElementById('lastMicroAgo');
+  if(miAgo){let t=lastGlobal('micro');miAgo.textContent=t?ago(t):'';}
+  let startBtn=document.getElementById('startWorkBtn');
+  if(startBtn)startBtn.textContent=D.current.work?'🟢 En trabajo':'🟢 Iniciar trabajo';
+  // Live
+  let ev=D.events.filter(e=>e.cycleId===cid);
+  let estFis=ev.find(e=>e.type==='estado_fisico');
+  let lCravEl=document.getElementById('lCrav');
+  if(lCravEl){lCravEl.textContent=estFis?estFis.emoji:'—';lCravEl.style.fontSize=estFis?'18px':'';}
+  let cravCountEl=document.getElementById('cravCount');
+  if(cravCountEl){let crEvs=ev.filter(e=>e.type==='craving');cravCountEl.textContent=crEvs.length+' hoy'+(crEvs.length?'':' · toca');}
+  document.getElementById('lAch').textContent=ev.filter(e=>['wellbeing','exercise','micro','craving','mission_done'].includes(e.type)).length;
+  let ls=D.events.find(e=>e.type==='substance'&&e.subtype==='cigarro'&&e.cycleId===cid);
+  document.getElementById('lSmoke').textContent=ls?ago(ls.timestamp):'—';
+  document.getElementById('pulse').textContent=pulse(ev);
+  // Timeline
+  renderTimeline();
+  // Config
+  renderConfig();
+  renderEvol();renderTerr();renderSOS();
+}
+
+render();
+setInterval(function(){
+  let cid=D.current.cycleId;
+  let ls=D.events.find(e=>e.type==='substance'&&e.subtype==='cigarro'&&e.cycleId===cid);
+  let el=document.getElementById('lSmoke');if(el&&ls)el.textContent=ago(ls.timestamp);
+  if(D.current.work){let wt=document.getElementById('workTxt');if(wt)wt.textContent='Trabajando · '+Math.floor((tm()-D.current.work.start)/60000)+'m';}
+},60000);
+
+</script></body></html>
